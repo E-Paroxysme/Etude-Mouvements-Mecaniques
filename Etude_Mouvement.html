@@ -397,6 +397,218 @@
             margin-top: 20px;
         }
 
+        /* Mode élève / professeur */
+        .mode-eleve .prof-only {
+            display: none !important;
+        }
+
+        .mode-badge {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 3px 12px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.2);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .mode-eleve .bottom-grid {
+            grid-template-columns: 1fr;
+        }
+
+        /* Outils */
+        .tools-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .tools-row input {
+            width: 80px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .btn-tool {
+            flex: 0 0 auto;
+            padding: 8px 14px;
+            background: #607D8B;
+            color: white;
+            font-size: 13px;
+        }
+
+        .btn-tool:hover:not(:disabled) {
+            background: #546E7A;
+        }
+
+        .btn-mystery {
+            background: #6A1B9A;
+            margin-left: auto;
+        }
+
+        .btn-mystery:hover:not(:disabled) {
+            background: #4A148C;
+        }
+
+        .seek-msg {
+            font-size: 12px;
+            color: #a0522d;
+        }
+
+        .graph-container canvas {
+            cursor: crosshair;
+        }
+
+        .graph-readout {
+            font-size: 11px;
+            color: #555;
+            min-height: 30px;
+            margin-top: 4px;
+            line-height: 1.35;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .graph-readout b {
+            color: #222;
+        }
+
+        .graph-help {
+            font-size: 12px;
+            color: #888;
+            margin-top: 6px;
+        }
+
+        /* Mobile mystère */
+        .mystery-panel {
+            display: none;
+            background: #f3e5f5;
+            border: 2px solid #9c27b0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .in-mystery .control-group {
+            display: none;
+        }
+
+        .mystery-panel.active {
+            display: block;
+        }
+
+        .mystery-title {
+            font-weight: 700;
+            color: #6A1B9A;
+            margin-bottom: 6px;
+        }
+
+        .mystery-form {
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            margin: 10px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mystery-form input {
+            width: 70px;
+            padding: 5px;
+            font-size: 15px;
+            border: 2px solid #ce93d8;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        .mystery-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .mystery-buttons button {
+            flex: 0 0 auto;
+            padding: 8px 14px;
+            font-size: 13px;
+            color: white;
+            background: #8E24AA;
+        }
+
+        .mystery-buttons .btn-quit {
+            background: #9e9e9e;
+        }
+
+        .mystery-feedback {
+            margin-top: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Tableau de relevés */
+        .releves {
+            margin-top: 15px;
+            background: #fffbf0;
+            border: 1px solid #ffe4b3;
+            border-left: 4px solid #FB8C00;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .releves-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .releves-head h4 {
+            color: #e65100;
+            font-size: 15px;
+            margin-right: auto;
+        }
+
+        .releves-head button {
+            flex: 0 0 auto;
+            padding: 8px 14px;
+            font-size: 13px;
+            color: white;
+            background: #FB8C00;
+        }
+
+        .releves-head .btn-clear {
+            background: #9e9e9e;
+        }
+
+        .releves table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .releves th,
+        .releves td {
+            border: 1px solid #f0d9a8;
+            padding: 5px 8px;
+            text-align: center;
+        }
+
+        .releves th {
+            background: #fff3d6;
+        }
+
+        .releves .empty {
+            color: #999;
+            font-style: italic;
+        }
+
         @media (max-width: 1024px) {
             .sim-content,
             .bottom-grid {
@@ -470,6 +682,13 @@
 
             <div class="controls">
                 <div class="control-group">
+                    <label for="x0-mru">Position initiale x₀ (m)</label>
+                    <div class="slider-container">
+                        <input type="range" id="x0-mru" min="0" max="50" value="0" step="1">
+                        <span class="value-display" id="x0-mru-value">0 m</span>
+                    </div>
+                </div>
+                <div class="control-group">
                     <label for="v0-mru">Vitesse initiale v₀ (m/s)</label>
                     <div class="slider-container">
                         <input type="range" id="v0-mru" min="0" max="20" value="5" step="0.5">
@@ -504,8 +723,8 @@
                         <span class="info-value" id="acceleration-mru">0,00 m/s²</span>
                     </div>
                 </div>
-                <div class="equation">
-                    <div class="equation-title">📐 Équations du mouvement (x₀ = 0)</div>
+                <div class="equation prof-only">
+                    <div class="equation-title">📐 Équations du mouvement </div>
                     <div id="eq-mru"></div>
                 </div>
             </div>
@@ -543,6 +762,13 @@
 
             <div class="controls">
                 <div class="control-group">
+                    <label for="x0-mrua">Position initiale x₀ (m)</label>
+                    <div class="slider-container">
+                        <input type="range" id="x0-mrua" min="0" max="50" value="0" step="1">
+                        <span class="value-display" id="x0-mrua-value">0 m</span>
+                    </div>
+                </div>
+                <div class="control-group">
                     <label for="v0-mrua">Vitesse initiale v₀ (m/s)</label>
                     <div class="slider-container">
                         <input type="range" id="v0-mrua" min="0" max="20" value="2" step="0.5">
@@ -550,9 +776,9 @@
                     </div>
                 </div>
                 <div class="control-group">
-                    <label for="a-mrua">Accélération a (m/s²)</label>
+                    <label for="a-mrua">Accélération a (m/s²) <span class="hint">— valeur négative = freinage</span></label>
                     <div class="slider-container">
-                        <input type="range" id="a-mrua" min="0" max="10" value="2" step="0.5">
+                        <input type="range" id="a-mrua" min="-5" max="10" value="2" step="0.5">
                         <span class="value-display" id="a-mrua-value">2 m/s²</span>
                     </div>
                 </div>
@@ -584,8 +810,8 @@
                         <span class="info-value" id="acceleration-mrua">0,00 m/s²</span>
                     </div>
                 </div>
-                <div class="equation">
-                    <div class="equation-title">📐 Équations du mouvement (x₀ = 0)</div>
+                <div class="equation prof-only">
+                    <div class="equation-title">📐 Équations du mouvement </div>
                     <div id="eq-mrua"></div>
                 </div>
             </div>
@@ -673,7 +899,7 @@
                         <span class="info-value" id="an-rot-uni">0,00 m/s²</span>
                     </div>
                 </div>
-                <div class="equation">
+                <div class="equation prof-only">
                     <div class="equation-title">📐 Équations du mouvement (θ₀ = 0)</div>
                     <div id="eq-rot-uni"></div>
                 </div>
@@ -773,7 +999,7 @@
                         <span class="info-value" id="an-rot-acc">0,00 m/s²</span>
                     </div>
                 </div>
-                <div class="equation">
+                <div class="equation prof-only">
                     <div class="equation-title">📐 Équations du mouvement (θ₀ = 0)</div>
                     <div id="eq-rot-acc"></div>
                 </div>
@@ -787,6 +1013,13 @@
 
     <script>
         'use strict';
+
+        // ============================================
+        // MODE : 'eleve' (équations masquées) ou 'professeur' (équations visibles)
+        // Seule cette ligne diffère entre Etude_Mouvement.html et Etude_Mouvement_Professeur.html
+        // ============================================
+        const MODE = 'eleve';
+        const IS_PROF = MODE === 'professeur';
 
         // ============================================
         // OUTILS
@@ -814,11 +1047,28 @@
             return nf * exp;
         }
 
-        // Axe [0 ; max] avec au plus 5 graduations régulières
-        function niceAxis(max) {
-            if (!(max > 1e-9)) return { max: 1, step: 0.2 };
-            const step = niceStep(max / 5);
-            return { max: step * Math.ceil(max / step - 1e-9), step };
+        // Axe [min ; max] (contenant 0) avec au plus ~5 graduations régulières
+        function niceRange(lo, hi) {
+            lo = Math.min(lo, 0);
+            hi = Math.max(hi, 0);
+            if (hi - lo < 1e-9) hi = lo + 1;
+            const step = niceStep((hi - lo) / 5);
+            return {
+                min: step * Math.floor(lo / step + 1e-9),
+                max: step * Math.ceil(hi / step - 1e-9),
+                step
+            };
+        }
+
+        // Nombre aléatoire multiple de step dans [min ; max]
+        function pick(min, max, step) {
+            const n = Math.round((max - min) / step);
+            return min + step * Math.floor(Math.random() * (n + 1));
+        }
+
+        // Lecture d'un nombre saisi (accepte la virgule)
+        function readNumber(str) {
+            return parseFloat(String(str).trim().replace(',', '.'));
         }
 
         function speedFactor() {
@@ -839,11 +1089,34 @@
         // ============================================
         // DÉFINITION DES SIMULATIONS
         // ============================================
-        function linearEnd(v0, a) {
-            if (a > 0) return (-v0 + Math.sqrt(v0 * v0 + 2 * a * TRACK_LENGTH)) / a;
-            if (v0 > 0) return TRACK_LENGTH / v0;
-            return 10; // objet immobile : on observe 10 s
+        // Fin de l'essai : le mobile atteint le bout de la piste (100 m), revient à 0 m, ou s'arrête (freinage)
+        function linearEnd(p) {
+            if (p.a < 0 && p.v0 <= 0 && p.x0 <= 0) return 0.001; // recule dès le départ : rien à observer
+            const cands = [];
+            const solve = X => { // ½·a·t² + v₀·t + x₀ − X = 0
+                const A = 0.5 * p.a, B = p.v0, C = p.x0 - X;
+                if (Math.abs(A) < 1e-12) {
+                    if (Math.abs(B) > 1e-12) cands.push(-C / B);
+                } else {
+                    const D = B * B - 4 * A * C;
+                    if (D >= 0) {
+                        const sq = Math.sqrt(D);
+                        cands.push((-B + sq) / (2 * A), (-B - sq) / (2 * A));
+                    }
+                }
+            };
+            solve(TRACK_LENGTH);
+            solve(0);
+            if (p.a < 0 && p.v0 > 0) cands.push(p.v0 / -p.a); // arrêt du véhicule
+            const pos = cands.filter(t => t > 1e-6);
+            if (!pos.length) return 10; // objet immobile : on observe 10 s
+            return Math.min(60, Math.min(...pos));
         }
+
+        const SLOPE_UNIT = {
+            'm': 'm/s', 'm/s': 'm/s²', 'm/s²': 'm/s³',
+            'rad': 'rad/s', 'rad/s': 'rad/s²', 'rad/s²': 'rad/s³'
+        };
 
         function rotState(p, t, R) {
             const omega = p.omega0 + p.alpha * t;
@@ -862,30 +1135,40 @@
             'mru': {
                 kind: 'lin', suffix: 'mru', canvas: 'canvas-mru',
                 title: 'MRU - Chariot sur Rail', fileName: 'MRU_Chariot',
-                sliders: [['v0-mru', 'm/s']],
+                sliders: [['x0-mru', 'm'], ['v0-mru', 'm/s']],
                 graphs: [
                     { id: 'graph-x-mru', prop: 'x', color: COLORS.pos, unit: 'm', label: 'Position x(t)' },
                     { id: 'graph-v-mru', prop: 'v', color: COLORS.v, unit: 'm/s', label: 'Vitesse v(t)' },
                     { id: 'graph-a-mru', prop: 'a', color: COLORS.a, unit: 'm/s²', label: 'Accélération a(t)' }
                 ],
-                readParams: () => ({ v0: num('v0-mru'), a: 0 }),
-                tEnd: p => linearEnd(p.v0, 0),
-                state: (p, t) => ({ t, x: p.v0 * t, v: p.v0, a: 0 }),
-                paramText: p => `v₀ = ${fmt(p.v0, 1)} m/s`
+                readParams: () => ({ x0: num('x0-mru'), v0: num('v0-mru'), a: 0 }),
+                tEnd: p => linearEnd(p),
+                state: (p, t) => ({ t, x: p.x0 + p.v0 * t, v: p.v0, a: 0 }),
+                paramText: p => `x₀ = ${fmt(p.x0, 0)} m ; v₀ = ${fmt(p.v0, 1)} m/s`,
+                mystery: {
+                    gen: () => ({ x0: pick(0, 30, 5), v0: pick(1, 8, 0.5), a: 0 }),
+                    formula: 'x(t) = {v0} × t + {x0}',
+                    fields: { v0: ['v₀', 'm/s'], x0: ['x₀', 'm'] }
+                }
             },
             'mrua': {
                 kind: 'lin', suffix: 'mrua', canvas: 'canvas-mrua',
                 title: 'MRUA - Voiture', fileName: 'MRUA_Voiture',
-                sliders: [['v0-mrua', 'm/s'], ['a-mrua', 'm/s²']],
+                sliders: [['x0-mrua', 'm'], ['v0-mrua', 'm/s'], ['a-mrua', 'm/s²']],
                 graphs: [
                     { id: 'graph-x-mrua', prop: 'x', color: COLORS.pos, unit: 'm', label: 'Position x(t)' },
                     { id: 'graph-v-mrua', prop: 'v', color: COLORS.v, unit: 'm/s', label: 'Vitesse v(t)' },
                     { id: 'graph-a-mrua', prop: 'a', color: COLORS.a, unit: 'm/s²', label: 'Accélération a(t)' }
                 ],
-                readParams: () => ({ v0: num('v0-mrua'), a: num('a-mrua') }),
-                tEnd: p => linearEnd(p.v0, p.a),
-                state: (p, t) => ({ t, x: p.v0 * t + 0.5 * p.a * t * t, v: p.v0 + p.a * t, a: p.a }),
-                paramText: p => `v₀ = ${fmt(p.v0, 1)} m/s ; a = ${fmt(p.a, 1)} m/s²`
+                readParams: () => ({ x0: num('x0-mrua'), v0: num('v0-mrua'), a: num('a-mrua') }),
+                tEnd: p => linearEnd(p),
+                state: (p, t) => ({ t, x: p.x0 + p.v0 * t + 0.5 * p.a * t * t, v: p.v0 + p.a * t, a: p.a }),
+                paramText: p => `x₀ = ${fmt(p.x0, 0)} m ; v₀ = ${fmt(p.v0, 1)} m/s ; a = ${fmt(p.a, 1)} m/s²`,
+                mystery: {
+                    gen: () => ({ x0: pick(0, 20, 5), v0: pick(0, 6, 1), a: pick(1, 4, 0.5) }),
+                    formula: 'x(t) = ½ × {a} × t² + {v0} × t + {x0}',
+                    fields: { a: ['a', 'm/s²'], v0: ['v₀', 'm/s'], x0: ['x₀', 'm'] }
+                }
             },
             'rotation-uniforme': {
                 kind: 'rot', suffix: 'rot-uni', canvas: 'canvas-rot-uni', R: 0.15, style: 'vinyl',
@@ -899,7 +1182,12 @@
                 readParams: () => ({ omega0: num('omega0-rot-uni'), alpha: 0 }),
                 tEnd: () => 10,
                 state: (p, t) => rotState(p, t, 0.15),
-                paramText: p => `ω₀ = ${fmt(p.omega0, 1)} rad/s ; R = 0,15 m`
+                paramText: p => `ω₀ = ${fmt(p.omega0, 1)} rad/s ; R = 0,15 m`,
+                mystery: {
+                    gen: () => ({ omega0: pick(1, 8, 0.5), alpha: 0 }),
+                    formula: 'θ(t) = {omega0} × t',
+                    fields: { omega0: ['ω₀', 'rad/s'] }
+                }
             },
             'rotation-acceleree': {
                 kind: 'rot', suffix: 'rot-acc', canvas: 'canvas-rot-acc', R: 0.30, style: 'wheel',
@@ -913,7 +1201,12 @@
                 readParams: () => ({ omega0: num('omega0-rot-acc'), alpha: num('alpha-rot-acc') }),
                 tEnd: p => p.alpha > 0 ? Math.max(1, Math.min(15, (OMEGA_MAX_ACC - p.omega0) / p.alpha)) : 10,
                 state: (p, t) => rotState(p, t, 0.30),
-                paramText: p => `ω₀ = ${fmt(p.omega0, 1)} rad/s ; α = ${fmt(p.alpha, 2)} rad/s² ; R = 0,30 m`
+                paramText: p => `ω₀ = ${fmt(p.omega0, 1)} rad/s ; α = ${fmt(p.alpha, 2)} rad/s² ; R = 0,30 m`,
+                mystery: {
+                    gen: () => ({ omega0: pick(0, 5, 0.5), alpha: pick(0.5, 3, 0.25) }),
+                    formula: 'θ(t) = ½ × {alpha} × t² + {omega0} × t',
+                    fields: { alpha: ['α', 'rad/s²'], omega0: ['ω₀', 'rad/s'] }
+                }
             }
         };
 
@@ -926,7 +1219,8 @@
                 running: false, finished: false,
                 t: 0, k: 0, data: [],
                 frameId: null, lastTs: null,
-                params: null, tEnd: 1, axes: null, tAxis: null, markDt: 1, maxima: null
+                params: null, tEnd: 1, axes: null, tAxis: null, markDt: 1, maxima: null,
+                mystery: null, revealed: false, slopes: {}, releves: []
             };
         });
 
@@ -934,18 +1228,18 @@
         function prepare(type) {
             const sim = SIMS[type];
             const r = run[type];
-            r.params = sim.readParams();
+            r.params = r.mystery ? { ...r.mystery } : sim.readParams();
             r.tEnd = sim.tEnd(r.params);
-            r.tAxis = niceAxis(r.tEnd);
-            r.markDt = niceStep(r.tEnd / 10);
+            r.tAxis = niceRange(0, r.tEnd);
+            r.markDt = 1; // Δt fixe : permet de comparer les essais entre eux
 
             const s0 = sim.state(r.params, 0);
             const s1 = sim.state(r.params, r.tEnd);
             r.maxima = s1; // grandeurs croissantes : max atteint en fin de simulation
             r.axes = {};
             sim.graphs.forEach(g => {
-                const hi = Math.max(s0[g.prop], s1[g.prop], 0);
-                r.axes[g.prop] = niceAxis(hi);
+                // Les grandeurs sont monotones pendant un essai : les extrêmes sont aux bornes
+                r.axes[g.prop] = niceRange(Math.min(s0[g.prop], s1[g.prop]), Math.max(s0[g.prop], s1[g.prop]));
             });
         }
 
@@ -1039,10 +1333,14 @@
         });
 
         function setSlidersEnabled(type, enabled) {
-            SIMS[type].sliders.forEach(([id]) => { $(id).disabled = !enabled; });
-            $(type).querySelector('.lock-hint').textContent = enabled
-                ? ''
-                : '🔒 Paramètres verrouillés pendant l\'essai — cliquez sur « Réinitialiser » pour les modifier.';
+            const mystery = !!run[type].mystery;
+            SIMS[type].sliders.forEach(([id, unit]) => {
+                $(id).disabled = mystery || !enabled;
+                $(id + '-value').textContent = mystery ? '???' : fmtTick(parseFloat($(id).value)) + ' ' + unit;
+            });
+            $(type).querySelector('.lock-hint').textContent = mystery
+                ? '🕵️ Mobile mystère : les paramètres sont cachés.'
+                : enabled ? '' : '🔒 Paramètres verrouillés pendant l\'essai — cliquez sur « Réinitialiser » pour les modifier.';
         }
 
         function updateButtons(type) {
@@ -1091,8 +1389,46 @@
             r.k = 0;
             r.data = [];
             r.finished = false;
+            r.slopes = {};
+            $(type).querySelector('.seek-msg').textContent = '';
             prepare(type);
             setSlidersEnabled(type, true);
+            updateButtons(type);
+            render(type);
+        }
+
+        // Aller directement à un instant donné (pratique pour relever des valeurs à t = 1 s, 2 s…)
+        function seekSimulation(type, tTarget) {
+            const r = run[type];
+            const sim = SIMS[type];
+            const msg = $(type).querySelector('.seek-msg');
+            if (!(tTarget >= 0)) {
+                msg.textContent = 'Saisissez un instant valide (en secondes).';
+                return;
+            }
+            pauseSimulation(type);
+            if (r.t === 0 && r.data.length === 0) prepare(type);
+
+            const t = Math.min(tTarget, r.tEnd);
+            if (t < r.t) {
+                r.data = r.data.filter(d => d.t <= t + 1e-9);
+                r.k = Math.floor(t / SAMPLE_DT + 1e-9) + 1;
+                r.finished = false;
+            }
+            r.t = t;
+            while (r.k * SAMPLE_DT <= r.t + 1e-9) {
+                r.data.push(sim.state(r.params, r.k * SAMPLE_DT));
+                r.k++;
+            }
+            if (r.t >= r.tEnd) {
+                const last = r.data[r.data.length - 1];
+                if (!last || last.t < r.tEnd - 1e-9) r.data.push(sim.state(r.params, r.tEnd));
+                r.finished = true;
+            }
+            msg.textContent = tTarget > r.tEnd + 1e-9
+                ? `⚠️ L'essai se termine à t = ${fmt(r.tEnd)} s.`
+                : '';
+            setSlidersEnabled(type, r.t === 0);
             updateButtons(type);
             render(type);
         }
@@ -1375,16 +1711,17 @@
             const vScale = isCar ? 2.5 : 5;   // px par m/s
             const aScale = 10;                // px par m/s²
             const vy = isCar ? 78 : 88;
-            if (s.v > 0) {
+            const half = L => Math.sign(L) * Math.min(Math.abs(L), 60) / 2;
+            if (Math.abs(s.v) > 1e-9) {
                 const L = s.v * vScale;
                 drawArrow(ctx, xp, vy, xp + L, vy, COLORS.v);
-                drawVecLabel(ctx, 'v', '', xp + Math.min(L, 60) / 2, vy - 6, COLORS.v, 'center');
+                drawVecLabel(ctx, 'v', '', xp + half(L), vy - 6, COLORS.v, 'center');
             }
-            if (isCar && s.a > 0) {
+            if (isCar && Math.abs(s.a) > 1e-9) {
                 const ay = 55;
                 const L = s.a * aScale;
                 drawArrow(ctx, xp, ay, xp + L, ay, COLORS.a);
-                drawVecLabel(ctx, 'a', '', xp + Math.min(L, 60) / 2, ay - 6, COLORS.a, 'center');
+                drawVecLabel(ctx, 'a', '', xp + half(L), ay - 6, COLORS.a, 'center');
             }
 
             if (r.finished) drawFinished(ctx, w);
@@ -1584,8 +1921,10 @@
             ctx.fillStyle = '#333';
             ctx.font = '13px Segoe UI, Arial';
             ctx.fillText('θ = ' + fmt(s.theta) + ' rad (' + fmt(s.theta / (2 * Math.PI)) + ' tr)', 10, 20);
-            ctx.fillText('ω = ' + fmt(s.omega) + ' rad/s', 10, 38);
-            if (type === 'rotation-acceleree') ctx.fillText('α = ' + fmt(s.alpha) + ' rad/s²', 10, 56);
+            if (!r.mystery) {
+                ctx.fillText('ω = ' + fmt(s.omega) + ' rad/s', 10, 38);
+                if (type === 'rotation-acceleree') ctx.fillText('α = ' + fmt(s.alpha) + ' rad/s²', 10, 56);
+            }
 
             // --- Légende ---
             const legend = [[COLORS.v, 'V : vitesse de M (tangente)']];
@@ -1609,20 +1948,37 @@
         // ============================================
         // GRAPHIQUES (axes fixés dès le départ → tracé progressif sans « sauts »)
         // ============================================
+        const GPAD = { L: 36, R: 10, T: 14, B: 22 };
+
         function drawGraphs(type, current) {
             const sim = SIMS[type];
             const r = run[type];
-            sim.graphs.forEach(g => {
-                drawGraph($(g.id), r.data, current, g, r.axes[g.prop], r.tAxis);
+            sim.graphs.forEach((g, i) => {
+                const hidden = r.mystery && i === 2 && !r.revealed;
+                drawGraph(type, $(g.id), r.data, current, g, r.axes[g.prop], r.tAxis, hidden);
             });
         }
 
-        function drawGraph(canvas, data, current, g, yAxis, tAxis) {
+        function drawGraph(type, canvas, data, current, g, yAxis, tAxis, hidden) {
             const { ctx, w, h } = getCtx(canvas);
-            const L = 36, R = 10, T = 14, B = 22;
+            const { L, R, T, B } = GPAD;
             const pw = w - L - R, ph = h - T - B;
             const X = t => L + (t / tAxis.max) * pw;
-            const Y = v => T + ph - (v / yAxis.max) * ph;
+            const Y = v => T + ph - ((v - yAxis.min) / (yAxis.max - yAxis.min)) * ph;
+            const readout = $('ro-' + g.id);
+
+            if (hidden) {
+                ctx.fillStyle = '#f3e5f5';
+                ctx.fillRect(0, 0, w, h);
+                ctx.fillStyle = '#6A1B9A';
+                ctx.font = 'bold 13px Segoe UI, Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('🕵️ Graphique masqué', w / 2, h / 2 - 4);
+                ctx.font = '11px Segoe UI, Arial';
+                ctx.fillText('(mobile mystère)', w / 2, h / 2 + 14);
+                if (readout) readout.innerHTML = '';
+                return;
+            }
 
             ctx.font = '9px Segoe UI, Arial';
             ctx.lineWidth = 1;
@@ -1632,9 +1988,9 @@
             ctx.fillStyle = '#777';
             ctx.textAlign = 'right';
             ctx.textBaseline = 'middle';
-            const ny = Math.round(yAxis.max / yAxis.step);
+            const ny = Math.round((yAxis.max - yAxis.min) / yAxis.step);
             for (let i = 0; i <= ny; i++) {
-                const v = i * yAxis.step;
+                const v = yAxis.min + i * yAxis.step;
                 const y = Y(v);
                 ctx.beginPath();
                 ctx.moveTo(L, y);
@@ -1655,12 +2011,14 @@
                 ctx.fillText(fmtTick(t), x, T + ph + 4);
             }
 
-            // Axes
+            // Axes (l'axe du temps passe par 0)
+            const y0 = Y(0);
             ctx.strokeStyle = '#888';
             ctx.beginPath();
             ctx.moveTo(L, T - 4);
             ctx.lineTo(L, T + ph);
-            ctx.lineTo(L + pw + 4, T + ph);
+            ctx.moveTo(L, y0);
+            ctx.lineTo(L + pw + 4, y0);
             ctx.stroke();
 
             // Unités
@@ -1669,7 +2027,7 @@
             ctx.textAlign = 'left';
             ctx.fillText(g.unit, 4, 9);
             ctx.textAlign = 'right';
-            ctx.fillText('t (s)', w - 2, T + ph - 4);
+            ctx.fillText('t (s)', w - 2, Math.min(y0 - 4, T + ph - 4));
 
             // Courbe (sous-échantillonnée si beaucoup de points)
             if (data.length > 0) {
@@ -1691,6 +2049,83 @@
             ctx.beginPath();
             ctx.arc(X(current.t), Y(current[g.prop]), 3.5, 0, 2 * Math.PI);
             ctx.fill();
+
+            // --- Outil « pente » : points A et B choisis par clic ---
+            const pts = run[type].slopes[g.prop] || [];
+            if (pts.length === 2 && Math.abs(pts[1].t - pts[0].t) > 1e-9) {
+                const [A, Bp] = pts;
+                const m = (Bp.v - A.v) / (Bp.t - A.t);
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(L, T, pw, ph);
+                ctx.clip();
+                ctx.strokeStyle = '#333';
+                ctx.lineWidth = 1.2;
+                ctx.setLineDash([4, 3]);
+                ctx.beginPath();
+                ctx.moveTo(X(0), Y(A.v - m * A.t));
+                ctx.lineTo(X(tAxis.max), Y(A.v + m * (tAxis.max - A.t)));
+                ctx.stroke();
+                ctx.restore();
+            }
+            pts.forEach((pt, i) => {
+                ctx.save();
+                ctx.strokeStyle = '#999';
+                ctx.setLineDash([2, 2]);
+                ctx.beginPath();
+                ctx.moveTo(L, Y(pt.v));
+                ctx.lineTo(X(pt.t), Y(pt.v));
+                ctx.lineTo(X(pt.t), y0);
+                ctx.stroke();
+                ctx.restore();
+                ctx.fillStyle = '#222';
+                ctx.beginPath();
+                ctx.arc(X(pt.t), Y(pt.v), 3, 0, 2 * Math.PI);
+                ctx.fill();
+                ctx.font = 'bold 10px Segoe UI, Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(i === 0 ? 'A' : 'B', X(pt.t) + 4, Y(pt.v) - 5);
+            });
+
+            if (readout) {
+                const P = (n, pt) => `${n} (${fmt(pt.t)} s ; ${fmt(pt.v)} ${g.unit})`;
+                let html;
+                if (pts.length === 0) {
+                    html = '<span style="color:#aaa">Cliquez 2 points pour mesurer une pente</span>';
+                } else if (pts.length === 1) {
+                    html = P('A', pts[0]) + '<br><span style="color:#aaa">Cliquez un 2ᵉ point (B)</span>';
+                } else {
+                    const dt = pts[1].t - pts[0].t;
+                    const pente = Math.abs(dt) > 1e-9 ? fmt((pts[1].v - pts[0].v) / dt) + ' ' + SLOPE_UNIT[g.unit] : '—';
+                    html = P('A', pts[0]) + ' ; ' + P('B', pts[1]) + `<br><b>pente = Δ/Δt = ${pente}</b>`;
+                }
+                if (readout.innerHTML !== html) readout.innerHTML = html;
+            }
+        }
+
+        // Clic sur un graphique : on place A puis B (un 3ᵉ clic recommence)
+        function onGraphClick(type, g, gi, e) {
+            const r = run[type];
+            if (r.mystery && gi === 2 && !r.revealed) return;
+            if (r.t <= 0) {
+                $('ro-' + g.id).innerHTML = '<span style="color:#a0522d">Lancez d\'abord la simulation.</span>';
+                return;
+            }
+            const canvas = $(g.id);
+            const size = LOGICAL.get(canvas);
+            const rect = canvas.getBoundingClientRect();
+            const lx = (e.clientX - rect.left) / rect.width * size.w;
+            const pw = size.w - GPAD.L - GPAD.R;
+            let t = (lx - GPAD.L) / pw * r.tAxis.max;
+            const snap = Math.max(0.1, niceStep(r.tAxis.max / 50));
+            t = Math.round(t / snap) * snap;
+            t = Math.max(0, Math.min(t, r.t));
+            const pt = { t, v: SIMS[type].state(r.params, t)[g.prop] };
+            let pts = r.slopes[g.prop] || [];
+            if (pts.length >= 2) pts = [];
+            pts.push(pt);
+            r.slopes[g.prop] = pts;
+            render(type);
         }
 
         // ============================================
@@ -1701,43 +2136,57 @@
             if (el.textContent !== text) el.textContent = text;
         }
 
+        // En mode « mobile mystère », seuls le temps et la position restent affichés
         function updateDisplay(type, s) {
+            const hide = run[type].mystery && !run[type].revealed;
+            const q = (v, d, u) => hide ? '???' : fmt(v, d) + u;
             setText(`time-${type}`, fmt(s.t) + ' s');
             setText(`position-${type}`, fmt(s.x) + ' m');
-            setText(`velocity-${type}`, fmt(s.v) + ' m/s');
-            setText(`acceleration-${type}`, fmt(s.a) + ' m/s²');
+            setText(`velocity-${type}`, q(s.v, 2, ' m/s'));
+            setText(`acceleration-${type}`, q(s.a, 2, ' m/s²'));
         }
 
         function updateDisplayRotation(type, s) {
             const suf = SIMS[type].suffix;
+            const hide = run[type].mystery && !run[type].revealed;
+            const q = (v, d, u) => hide ? '???' : fmt(v, d) + u;
             setText(`time-${suf}`, fmt(s.t) + ' s');
             setText(`angle-${suf}`, fmt(s.theta) + ' rad');
             setText(`turns-${suf}`, fmt(s.theta / (2 * Math.PI)) + ' tr');
-            setText(`omega-${suf}`, fmt(s.omega) + ' rad/s');
-            setText(`freq-${suf}`, fmt(s.omega * 60 / (2 * Math.PI), 1) + ' tr/min');
-            setText(`alpha-${suf}`, fmt(s.alpha) + ' rad/s²');
-            setText(`vm-${suf}`, fmt(s.vM) + ' m/s');
-            setText(`an-${suf}`, fmt(s.an) + ' m/s²');
-            if ($(`at-${suf}`)) setText(`at-${suf}`, fmt(s.at) + ' m/s²');
+            setText(`omega-${suf}`, q(s.omega, 2, ' rad/s'));
+            setText(`freq-${suf}`, q(s.omega * 60 / (2 * Math.PI), 1, ' tr/min'));
+            setText(`alpha-${suf}`, q(s.alpha, 2, ' rad/s²'));
+            setText(`vm-${suf}`, q(s.vM, 2, ' m/s'));
+            setText(`an-${suf}`, q(s.an, 2, ' m/s²'));
+            if ($(`at-${suf}`)) setText(`at-${suf}`, q(s.at, 2, ' m/s²'));
         }
 
         // Équations avec les valeurs numériques substituées
         function updateEquations(type, s) {
-            const p = run[type].params;
+            if (!IS_PROF) return;
+            const r = run[type];
+            const box = $('eq-' + SIMS[type].suffix);
+            if (r.mystery && !r.revealed) {
+                const html = '<div class="eq-note">🕵️ Équations masquées pendant le mobile mystère '
+                           + '(bouton « Révéler la solution » pour les afficher).</div>';
+                if (box.innerHTML !== html) box.innerHTML = html;
+                return;
+            }
+            const p = r.params;
             const t = fmt(s.t);
             let lines;
             switch (type) {
                 case 'mru':
                     lines = [
-                        ['x(t) = v₀·t + x₀', `x = ${fmt(p.v0, 1)} × ${t} = ${fmt(s.x)} m`],
+                        ['x(t) = v₀·t + x₀', `x = ${fmt(p.v0, 1)} × ${t} + ${fmt(p.x0, 0)} = ${fmt(s.x)} m`],
                         ['v(t) = v₀', `v = ${fmt(s.v)} m/s (constante)`],
                         ['a(t) = 0', `a = 0 m/s²`]
                     ];
                     break;
                 case 'mrua':
                     lines = [
-                        ['x(t) = ½·a·t² + v₀·t + x₀', `x = ½ × ${fmt(p.a, 1)} × ${t}² + ${fmt(p.v0, 1)} × ${t} = ${fmt(s.x)} m`],
-                        ['v(t) = a·t + v₀', `v = ${fmt(p.a, 1)} × ${t} + ${fmt(p.v0, 1)} = ${fmt(s.v)} m/s`],
+                        ['x(t) = ½·a·t² + v₀·t + x₀', `x = ½ × (${fmt(p.a, 1)}) × ${t}² + ${fmt(p.v0, 1)} × ${t} + ${fmt(p.x0, 0)} = ${fmt(s.x)} m`],
+                        ['v(t) = a·t + v₀', `v = (${fmt(p.a, 1)}) × ${t} + ${fmt(p.v0, 1)} = ${fmt(s.v)} m/s`],
                         ['a(t) = a', `a = ${fmt(s.a)} m/s² (constante)`]
                     ];
                     break;
@@ -1767,8 +2216,100 @@
                 html += '<div class="eq-note">Même si ω est constante, le point M a une accélération : '
                       + 'la direction de son vecteur vitesse change en permanence (accélération normale, dirigée vers le centre).</div>';
             }
-            const box = $('eq-' + SIMS[type].suffix);
             if (box.innerHTML !== html) box.innerHTML = html;
+        }
+
+        // ============================================
+        // TABLEAU DE RELEVÉS
+        // ============================================
+        function releveColumns(type) {
+            return SIMS[type].kind === 'lin'
+                ? [['t', 't (s)'], ['x', 'x (m)'], ['v', 'v (m/s)'], ['a', 'a (m/s²)']]
+                : [['t', 't (s)'], ['theta', 'θ (rad)'], ['omega', 'ω (rad/s)'], ['alpha', 'α (rad/s²)']];
+        }
+
+        function addReleve(type) {
+            const r = run[type];
+            if (!r.params) prepare(type);
+            const st = SIMS[type].state(r.params, r.t);
+            const hide = r.mystery && !r.revealed;
+            r.releves.push({
+                essai: r.mystery ? 'Mobile mystère' : SIMS[type].paramText(r.params),
+                values: releveColumns(type).map(([k], i) => (hide && i >= 2) ? null : st[k])
+            });
+            renderReleves(type);
+        }
+
+        function clearReleves(type) {
+            run[type].releves = [];
+            renderReleves(type);
+        }
+
+        function renderReleves(type) {
+            const cols = releveColumns(type);
+            const root = $(type).querySelector('.releves');
+            root.querySelector('thead').innerHTML =
+                '<tr><th>N°</th><th>Essai (paramètres)</th>' + cols.map(c => `<th>${c[1]}</th>`).join('') + '</tr>';
+            const rows = run[type].releves;
+            root.querySelector('tbody').innerHTML = rows.length === 0
+                ? `<tr><td class="empty" colspan="${cols.length + 2}">Aucun relevé pour l'instant.</td></tr>`
+                : rows.map((row, i) => `<tr><td>${i + 1}</td><td>${row.essai}</td>`
+                    + row.values.map(v => `<td>${v === null ? '???' : fmt(v)}</td>`).join('') + '</tr>').join('');
+        }
+
+        // ============================================
+        // MOBILE MYSTÈRE
+        // ============================================
+        function startMystery(type) {
+            const r = run[type];
+            r.mystery = SIMS[type].mystery.gen();
+            r.revealed = false;
+            const panel = $(type).querySelector('.mystery-panel');
+            panel.classList.add('active');
+            $(type).classList.add('in-mystery');
+            panel.querySelectorAll('input').forEach(inp => { inp.value = ''; });
+            panel.querySelector('.mystery-feedback').innerHTML = '';
+            resetSimulation(type);
+        }
+
+        function quitMystery(type) {
+            const r = run[type];
+            r.mystery = null;
+            r.revealed = false;
+            $(type).querySelector('.mystery-panel').classList.remove('active');
+            $(type).classList.remove('in-mystery');
+            resetSimulation(type);
+        }
+
+        function checkMystery(type) {
+            const r = run[type];
+            if (!r.mystery) return;
+            const fields = SIMS[type].mystery.fields;
+            const panel = $(type).querySelector('.mystery-panel');
+            let allOk = true;
+            const lines = Object.keys(fields).map(key => {
+                const [name, unit] = fields[key];
+                const user = readNumber(panel.querySelector(`input[data-key="${key}"]`).value);
+                const truth = r.mystery[key];
+                const ok = Number.isFinite(user) && Math.abs(user - truth) <= Math.max(0.05 * Math.abs(truth), 0.15);
+                if (!ok) allOk = false;
+                const status = !Number.isFinite(user) ? '⬜ non renseigné' : ok ? '✅ correct' : '❌ à revoir';
+                return `${name} : ${status}`;
+            });
+            panel.querySelector('.mystery-feedback').innerHTML = allOk
+                ? '🎉 <b>Bravo !</b> Vous avez retrouvé l\'équation du mouvement.'
+                : lines.join('<br>');
+        }
+
+        function revealMystery(type) {
+            const r = run[type];
+            if (!r.mystery) return;
+            r.revealed = true;
+            const fields = SIMS[type].mystery.fields;
+            const panel = $(type).querySelector('.mystery-panel');
+            panel.querySelector('.mystery-feedback').innerHTML = '🔎 Solution : '
+                + Object.keys(fields).map(k => `${fields[k][0]} = ${fmtTick(r.mystery[k])} ${fields[k][1]}`).join(' ; ');
+            render(type);
         }
 
         // ============================================
@@ -1796,6 +2337,10 @@
         // CSV au format français : séparateur « ; » et virgule décimale (ouverture directe dans Excel / LibreOffice)
         function exportCSV(type) {
             if (!checkData(type)) return;
+            if (run[type].mystery && !run[type].revealed) {
+                alert('🕵️ Export des données indisponible pendant le mobile mystère : utilisez les graphiques !');
+                return;
+            }
             const sim = SIMS[type];
             const data = run[type].data;
             const n = v => v.toFixed(4).replace('.', ',');
@@ -1839,7 +2384,7 @@
             ctx.fillText(sim.title, W / 2, 24);
             ctx.fillStyle = '#555';
             ctx.font = '12px Arial';
-            ctx.fillText(sim.paramText(r.params), W / 2, 42);
+            ctx.fillText(r.mystery && !r.revealed ? 'Mobile mystère' : sim.paramText(r.params), W / 2, 42);
 
             sim.graphs.forEach((g, i) => {
                 const x = gap + i * (gw + gap);
@@ -1880,8 +2425,84 @@
             }, 100);
         });
 
+        // Construction des outils communs aux 4 simulations (évite de dupliquer le HTML)
+        function buildTools(type) {
+            const sim = SIMS[type];
+            const root = $(type);
+
+            // Barre d'outils : aller à t, mobile mystère
+            root.querySelector('.lock-hint').insertAdjacentHTML('beforebegin', `
+                <div class="tools-row">
+                    <label>⏩ Aller à t = <input type="text" inputmode="decimal" class="seek-input" placeholder="ex : 2"> s</label>
+                    <button class="btn-tool btn-seek">Aller</button>
+                    <span class="seek-msg"></span>
+                    <button class="btn-tool btn-mystery">🕵️ Mobile mystère</button>
+                </div>`);
+            const seekInput = root.querySelector('.seek-input');
+            const doSeek = () => seekSimulation(type, readNumber(seekInput.value));
+            root.querySelector('.btn-seek').addEventListener('click', doSeek);
+            seekInput.addEventListener('keydown', e => { if (e.key === 'Enter') doSeek(); });
+            root.querySelector('.btn-mystery').addEventListener('click', () => startMystery(type));
+
+            // Panneau du mobile mystère
+            let form = sim.mystery.formula;
+            Object.keys(sim.mystery.fields).forEach(k => {
+                form = form.replace(`{${k}}`, `<input type="text" inputmode="decimal" data-key="${k}" placeholder="${sim.mystery.fields[k][0]}">`);
+            });
+            root.querySelector('.controls').insertAdjacentHTML('afterend', `
+                <div class="mystery-panel">
+                    <div class="mystery-title">🕵️ Mobile mystère : retrouvez l'équation du mouvement</div>
+                    <div class="hint">Les paramètres sont cachés. Lancez la simulation, utilisez les graphiques
+                        (lecture de valeurs, mesure de pente), puis complétez l'équation et validez.</div>
+                    <div class="mystery-form">${form}</div>
+                    <div class="mystery-buttons">
+                        <button class="btn-check">✔ Valider</button>
+                        <button class="btn-new">🎲 Nouveau mobile</button>
+                        <button class="btn-reveal prof-only">🔎 Révéler la solution</button>
+                        <button class="btn-quit">✖ Quitter le mode mystère</button>
+                    </div>
+                    <div class="mystery-feedback"></div>
+                </div>`);
+            const mp = root.querySelector('.mystery-panel');
+            mp.querySelector('.btn-check').addEventListener('click', () => checkMystery(type));
+            mp.querySelector('.btn-new').addEventListener('click', () => startMystery(type));
+            mp.querySelector('.btn-reveal').addEventListener('click', () => revealMystery(type));
+            mp.querySelector('.btn-quit').addEventListener('click', () => quitMystery(type));
+            mp.querySelectorAll('input').forEach(inp =>
+                inp.addEventListener('keydown', e => { if (e.key === 'Enter') checkMystery(type); }));
+
+            // Tableau de relevés
+            root.querySelector('.bottom-grid').insertAdjacentHTML('afterend', `
+                <div class="releves">
+                    <div class="releves-head">
+                        <h4>📋 Tableau de relevés</h4>
+                        <button class="btn-releve">📌 Relever le point actuel</button>
+                        <button class="btn-clear">🗑 Effacer le tableau</button>
+                    </div>
+                    <table><thead></thead><tbody></tbody></table>
+                    <div class="hint" style="margin-top:6px">Mettez en pause (ou utilisez « Aller à t = ») puis cliquez sur « Relever ».</div>
+                </div>`);
+            root.querySelector('.btn-releve').addEventListener('click', () => addReleve(type));
+            root.querySelector('.btn-clear').addEventListener('click', () => clearReleves(type));
+            renderReleves(type);
+
+            // Lecture / pente sur les graphiques
+            sim.graphs.forEach((g, gi) => {
+                const canvas = $(g.id);
+                canvas.insertAdjacentHTML('afterend', `<div class="graph-readout" id="ro-${g.id}"></div>`);
+                canvas.addEventListener('click', e => onGraphClick(type, g, gi, e));
+            });
+            root.querySelector('.graphs-grid').insertAdjacentHTML('afterend',
+                '<div class="graph-help">🖱 Cliquez sur deux points d\'une courbe (A puis B) pour lire leurs coordonnées et mesurer la pente de la droite (AB).</div>');
+        }
+
         window.addEventListener('load', () => {
+            document.body.classList.add('mode-' + MODE);
+            document.querySelector('header').insertAdjacentHTML('beforeend',
+                `<div class="mode-badge">${IS_PROF ? '👩‍🏫 Version professeur (équations visibles)' : '🎓 Version élève'}</div>`);
             TYPES.forEach(type => {
+                buildTools(type);
+                setSlidersEnabled(type, true);
                 prepare(type);
                 setupSimCanvases(type);
                 updateButtons(type);

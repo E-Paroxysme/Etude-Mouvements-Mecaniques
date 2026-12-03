@@ -60,6 +60,26 @@ Chaque simulation permet d'exporter :
 
 Parfait pour les comptes-rendus et l'analyse de données !
 
+## 🎓 Version élève / version professeur
+
+| Fichier | Usage |
+|---|---|
+| `Etude_Mouvement.html` | **Version élève** : les équations du mouvement sont masquées (démarche d'investigation) |
+| `Etude_Mouvement_Professeur.html` | **Version professeur** : panneau « Équations » avec valeurs substituées en direct, bouton « Révéler la solution » du mobile mystère |
+
+Les deux fichiers sont identiques à une ligne près (`const MODE = 'eleve'` / `'professeur'`). Après une modification de la version élève, régénérer la version professeur :
+
+```bash
+sed "s/const MODE = 'eleve';/const MODE = 'professeur';/" Etude_Mouvement.html > Etude_Mouvement_Professeur.html
+```
+
+### Outils d'investigation
+- **⏩ Aller à t =** : place le mobile à un instant précis
+- **📌 Relever le point actuel** : tableau de relevés (t, x, v, a) conservé entre les essais
+- **Clic sur un graphique** : coordonnées de deux points A et B et pente de la droite (AB)
+- **🕵️ Mobile mystère** : paramètres tirés au hasard et cachés ; l'élève retrouve l'équation à partir des graphiques et la valide
+- Position initiale **x₀** réglable et **accélération négative** (freinage)
+
 ## 🚀 Utilisation
 
 ### Installation
@@ -131,6 +151,13 @@ Les contributions sont les bienvenues ! N'hésitez pas à :
 - Améliorer la documentation
 
 ## 📝 Changelog
+
+### Version 1.2.0
+- 🎓 Version élève et version professeur
+- ✨ Réglage de x₀, accélération négative (freinage, arrêt automatique du véhicule)
+- ✨ « Aller à t = », tableau de relevés, mesure de pente sur les graphiques
+- ✨ Mobile mystère avec validation de l'équation
+- 🐛 Chronophotographie à Δt fixe (1 s) pour comparer les essais
 
 ### Version 1.1.0
 - 🐛 Correction : « Réinitialiser » plantait sur les onglets de rotation
