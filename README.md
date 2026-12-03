@@ -132,6 +132,21 @@ Les contributions sont les bienvenues ! N'hésitez pas à :
 
 ## 📝 Changelog
 
+### Version 1.1.0
+- 🐛 Correction : « Réinitialiser » plantait sur les onglets de rotation
+- 🐛 Correction : la vitesse de l'animation dépendait de la fréquence de l'écran (60/120/144 Hz)
+- 🐛 Correction : modifier un curseur en cours d'essai faisait « sauter » le mobile (paramètres verrouillés pendant l'essai)
+- 🐛 Correction : après une réinitialisation, l'animation disparaissait (rail, disque…)
+- 🐛 Correction : flèche du sens de rotation mal orientée
+- ✨ Animations fluides basées sur le temps réel + sélecteur de vitesse de lecture (×0,25 à ×2)
+- ✨ Affichage net sur écrans haute résolution, adaptation mobile
+- ✨ Graphiques à axes fixes, graduations, unités et point courant
+- ✨ Panneau « Équations » avec les valeurs numériques substituées en direct
+- ✨ Chronophotographie (positions à Δt réguliers) pour comparer MRU et MRUA
+- ✨ Rotation : angle θ et axe de référence, vitesse du point M (V = R·ω), accélérations tangentielle et normale, fréquence en tr/min
+- ✨ Export CSV au format français (séparateur « ; », virgule décimale, compatible Excel) et PNG haute définition
+- ⌨️ Raccourcis clavier : Espace (démarrer/pause), R (réinitialiser)
+
 ### Version 1.0.0 (2025-11-28)
 - ✨ Simulation complète des 4 types de mouvements
 - 📊 Graphiques dynamiques en temps réel
