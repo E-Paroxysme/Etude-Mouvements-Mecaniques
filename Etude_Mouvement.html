@@ -39,6 +39,11 @@
             margin-bottom: 10px;
         }
 
+        h3 {
+            margin-bottom: 10px;
+            color: #667eea;
+        }
+
         .subtitle {
             font-size: 14px;
             opacity: 0.9;
@@ -58,10 +63,12 @@
             cursor: pointer;
             background: #f5f5f5;
             border: none;
+            border-radius: 0;
             font-size: 14px;
             font-weight: 600;
-            transition: all 0.3s;
+            transition: background 0.2s, color 0.2s;
             color: #555;
+            border-bottom: 3px solid transparent;
         }
 
         .tab:hover {
@@ -72,6 +79,31 @@
             background: white;
             color: #667eea;
             border-bottom: 3px solid #667eea;
+        }
+
+        /* Barre de lecture */
+        .playback {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 10px 20px;
+            background: #fafafa;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .playback select {
+            padding: 4px 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #888;
         }
 
         /* Contenu des simulations */
@@ -91,18 +123,13 @@
             margin-bottom: 20px;
         }
 
-        .animation-panel {
-            background: #f9f9f9;
-            border-radius: 10px;
-            padding: 15px;
-            border: 2px solid #e0e0e0;
-        }
-
+        .animation-panel,
         .graphs-panel {
             background: #f9f9f9;
             border-radius: 10px;
             padding: 15px;
             border: 2px solid #e0e0e0;
+            min-width: 0;
         }
 
         canvas {
@@ -110,6 +137,7 @@
             background: white;
             border-radius: 5px;
             width: 100%;
+            height: auto;
         }
 
         .graphs-grid {
@@ -123,6 +151,7 @@
             background: white;
             border-radius: 5px;
             padding: 5px;
+            min-width: 0;
         }
 
         .graph-title {
@@ -131,6 +160,23 @@
             text-align: center;
             margin-bottom: 5px;
             color: #555;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .btn-export {
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            font-size: 13px;
+        }
+
+        .btn-export:hover {
+            background: #5a6fd6;
         }
 
         /* Contrôles */
@@ -166,6 +212,12 @@
             background: #ddd;
             outline: none;
             -webkit-appearance: none;
+            appearance: none;
+        }
+
+        input[type="range"]:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         input[type="range"]::-webkit-slider-thumb {
@@ -188,10 +240,16 @@
         }
 
         .value-display {
-            min-width: 80px;
+            min-width: 90px;
             font-weight: 600;
             color: #667eea;
             font-size: 14px;
+        }
+
+        .lock-hint {
+            font-size: 12px;
+            color: #a0522d;
+            min-height: 16px;
         }
 
         .buttons {
@@ -208,7 +266,12 @@
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: background 0.2s, opacity 0.2s;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
         }
 
         .btn-start {
@@ -216,7 +279,7 @@
             color: white;
         }
 
-        .btn-start:hover {
+        .btn-start:hover:not(:disabled) {
             background: #45a049;
         }
 
@@ -225,7 +288,7 @@
             color: white;
         }
 
-        .btn-pause:hover {
+        .btn-pause:hover:not(:disabled) {
             background: #e68900;
         }
 
@@ -234,11 +297,17 @@
             color: white;
         }
 
-        .btn-reset:hover {
+        .btn-reset:hover:not(:disabled) {
             background: #da190b;
         }
 
         /* Informations */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 15px;
+        }
+
         .info-panel {
             background: #e8f4f8;
             padding: 15px;
@@ -246,10 +315,17 @@
             border-left: 4px solid #667eea;
         }
 
+        .info-panel h4 {
+            margin-bottom: 12px;
+            color: #667eea;
+            font-size: 15px;
+        }
+
         .info-row {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 10px;
+            gap: 10px;
+            margin-bottom: 8px;
             font-size: 14px;
         }
 
@@ -262,29 +338,78 @@
             font-family: 'Courier New', monospace;
             color: #667eea;
             font-weight: 600;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
         }
 
         .equation {
             background: white;
-            padding: 12px;
-            border-radius: 5px;
-            margin-top: 10px;
-            font-family: 'Courier New', monospace;
-            font-size: 13px;
-            color: #333;
+            padding: 15px;
+            border-radius: 10px;
             border: 1px solid #ddd;
+            border-left: 4px solid #4CAF50;
         }
 
         .equation-title {
             font-weight: 600;
-            margin-bottom: 5px;
+            margin-bottom: 10px;
+            color: #4CAF50;
+            font-size: 15px;
+        }
+
+        .eq-line {
+            display: grid;
+            grid-template-columns: minmax(150px, auto) 1fr;
+            gap: 10px;
+            padding: 6px 0;
+            border-bottom: 1px dashed #eee;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .eq-line:last-child {
+            border-bottom: none;
+        }
+
+        .eq-general {
+            font-weight: 700;
+        }
+
+        .eq-num {
             color: #667eea;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .eq-note {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            font-size: 12px;
+            color: #888;
+            margin-top: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 14px;
+            background: rgba(255,255,255,0.5);
+            margin-top: 20px;
         }
 
         @media (max-width: 1024px) {
-            .sim-content {
+            .sim-content,
+            .bottom-grid {
                 grid-template-columns: 1fr;
             }
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 8px; }
+            .tabs { flex-wrap: wrap; }
+            .tab { flex: 1 1 50%; padding: 10px; }
+            .graphs-grid { grid-template-columns: 1fr; }
+            .eq-line { grid-template-columns: 1fr; gap: 2px; }
         }
     </style>
 </head>
@@ -295,72 +420,93 @@
             <p class="subtitle">Étude interactive des mouvements rectilignes et de rotation - Sciences de l'Ingénieur</p>
         </header>
 
-        <div class="tabs">
-            <button class="tab active" onclick="switchTab('mru')">MRU - Chariot</button>
-            <button class="tab" onclick="switchTab('mrua')">MRUA - Voiture</button>
-            <button class="tab" onclick="switchTab('rotation-uniforme')">Rotation Uniforme</button>
-            <button class="tab" onclick="switchTab('rotation-acceleree')">Rotation Accélérée</button>
+        <div class="tabs" role="tablist">
+            <button class="tab active" role="tab" aria-selected="true" onclick="switchTab('mru', this)">MRU - Chariot</button>
+            <button class="tab" role="tab" aria-selected="false" onclick="switchTab('mrua', this)">MRUA - Voiture</button>
+            <button class="tab" role="tab" aria-selected="false" onclick="switchTab('rotation-uniforme', this)">Rotation Uniforme</button>
+            <button class="tab" role="tab" aria-selected="false" onclick="switchTab('rotation-acceleree', this)">Rotation Accélérée</button>
+        </div>
+
+        <div class="playback">
+            <label for="speed">⏱ Vitesse de lecture :</label>
+            <select id="speed">
+                <option value="0.25">×0,25 (très ralenti)</option>
+                <option value="0.5">×0,5 (ralenti)</option>
+                <option value="1" selected>×1 (temps réel)</option>
+                <option value="2">×2 (accéléré)</option>
+            </select>
+            <span class="hint">Le temps affiché est le temps simulé. Raccourcis : <b>Espace</b> = démarrer / pause, <b>R</b> = réinitialiser.</span>
         </div>
 
         <!-- SIMULATION 1: MRU -->
         <div id="mru" class="simulation active">
             <div class="sim-content">
                 <div class="animation-panel">
-                    <h3 style="margin-bottom: 10px; color: #667eea;">Animation - Chariot sur Rail</h3>
+                    <h3>Animation - Chariot sur Rail</h3>
                     <canvas id="canvas-mru" width="500" height="200"></canvas>
                 </div>
                 <div class="graphs-panel">
-                    <h3 style="margin-bottom: 10px; color: #667eea;">Graphiques en temps réel</h3>
+                    <h3>Graphiques en temps réel</h3>
                     <div class="graphs-grid">
                         <div class="graph-container">
                             <div class="graph-title">Position x(t)</div>
-                            <canvas id="graph-x-mru" width="180" height="120"></canvas>
+                            <canvas id="graph-x-mru" width="200" height="140"></canvas>
                         </div>
                         <div class="graph-container">
                             <div class="graph-title">Vitesse v(t)</div>
-                            <canvas id="graph-v-mru" width="180" height="120"></canvas>
+                            <canvas id="graph-v-mru" width="200" height="140"></canvas>
                         </div>
                         <div class="graph-container">
                             <div class="graph-title">Accélération a(t)</div>
-                            <canvas id="graph-a-mru" width="180" height="120"></canvas>
+                            <canvas id="graph-a-mru" width="200" height="140"></canvas>
                         </div>
                     </div>
-                    <button onclick="exportData('mru')" style="margin-top: 12px; padding: 8px 16px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; width: 100%;">📥 Exporter les données et graphiques</button>
+                    <div class="export-buttons">
+                        <button class="btn-export" onclick="exportCSV('mru')">📥 Données (CSV)</button>
+                        <button class="btn-export" onclick="exportGraphs('mru')">🖼 Graphiques (PNG)</button>
+                    </div>
                 </div>
             </div>
 
             <div class="controls">
                 <div class="control-group">
-                    <label>Vitesse initiale v₀ (m/s)</label>
+                    <label for="v0-mru">Vitesse initiale v₀ (m/s)</label>
                     <div class="slider-container">
                         <input type="range" id="v0-mru" min="0" max="20" value="5" step="0.5">
                         <span class="value-display" id="v0-mru-value">5 m/s</span>
                     </div>
                 </div>
+                <div class="lock-hint"></div>
                 <div class="buttons">
                     <button class="btn-start" onclick="startSimulation('mru')">▶ Démarrer</button>
-                    <button class="btn-pause" onclick="pauseSimulation('mru')">⏸ Pause</button>
+                    <button class="btn-pause" onclick="pauseSimulation('mru')" disabled>⏸ Pause</button>
                     <button class="btn-reset" onclick="resetSimulation('mru')">↺ Réinitialiser</button>
                 </div>
             </div>
 
-            <div class="info-panel">
-                <h4 style="margin-bottom: 12px; color: #667eea; font-size: 15px;">📊 Informations en temps réel - Chariot</h4>
-                <div class="info-row">
-                    <span class="info-label">Temps (t):</span>
-                    <span class="info-value" id="time-mru">0.00 s</span>
+            <div class="bottom-grid">
+                <div class="info-panel">
+                    <h4>📊 Informations en temps réel - Chariot</h4>
+                    <div class="info-row">
+                        <span class="info-label">Temps (t) :</span>
+                        <span class="info-value" id="time-mru">0,00 s</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Position (x) :</span>
+                        <span class="info-value" id="position-mru">0,00 m</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Vitesse (v) :</span>
+                        <span class="info-value" id="velocity-mru">0,00 m/s</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Accélération (a) :</span>
+                        <span class="info-value" id="acceleration-mru">0,00 m/s²</span>
+                    </div>
                 </div>
-                <div class="info-row">
-                    <span class="info-label">Position (x):</span>
-                    <span class="info-value" id="position-mru">0.00 m</span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Vitesse (v):</span>
-                    <span class="info-value" id="velocity-mru">0.00 m/s</span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Accélération (a):</span>
-                    <span class="info-value" id="acceleration-mru">0.00 m/s²</span>
+                <div class="equation">
+                    <div class="equation-title">📐 Équations du mouvement (x₀ = 0)</div>
+                    <div id="eq-mru"></div>
                 </div>
             </div>
         </div>
@@ -369,68 +515,78 @@
         <div id="mrua" class="simulation">
             <div class="sim-content">
                 <div class="animation-panel">
-                    <h3 style="margin-bottom: 10px; color: #667eea;">Animation - Voiture</h3>
+                    <h3>Animation - Voiture</h3>
                     <canvas id="canvas-mrua" width="500" height="200"></canvas>
                 </div>
                 <div class="graphs-panel">
-                    <h3 style="margin-bottom: 10px; color: #667eea;">Graphiques en temps réel</h3>
+                    <h3>Graphiques en temps réel</h3>
                     <div class="graphs-grid">
                         <div class="graph-container">
                             <div class="graph-title">Position x(t)</div>
-                            <canvas id="graph-x-mrua" width="180" height="120"></canvas>
+                            <canvas id="graph-x-mrua" width="200" height="140"></canvas>
                         </div>
                         <div class="graph-container">
                             <div class="graph-title">Vitesse v(t)</div>
-                            <canvas id="graph-v-mrua" width="180" height="120"></canvas>
+                            <canvas id="graph-v-mrua" width="200" height="140"></canvas>
                         </div>
                         <div class="graph-container">
                             <div class="graph-title">Accélération a(t)</div>
-                            <canvas id="graph-a-mrua" width="180" height="120"></canvas>
+                            <canvas id="graph-a-mrua" width="200" height="140"></canvas>
                         </div>
                     </div>
-                    <button onclick="exportData('mrua')" style="margin-top: 12px; padding: 8px 16px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; width: 100%;">📥 Exporter les données et graphiques</button>
+                    <div class="export-buttons">
+                        <button class="btn-export" onclick="exportCSV('mrua')">📥 Données (CSV)</button>
+                        <button class="btn-export" onclick="exportGraphs('mrua')">🖼 Graphiques (PNG)</button>
+                    </div>
                 </div>
             </div>
 
             <div class="controls">
                 <div class="control-group">
-                    <label>Vitesse initiale v₀ (m/s)</label>
+                    <label for="v0-mrua">Vitesse initiale v₀ (m/s)</label>
                     <div class="slider-container">
                         <input type="range" id="v0-mrua" min="0" max="20" value="2" step="0.5">
                         <span class="value-display" id="v0-mrua-value">2 m/s</span>
                     </div>
                 </div>
                 <div class="control-group">
-                    <label>Accélération a (m/s²)</label>
+                    <label for="a-mrua">Accélération a (m/s²)</label>
                     <div class="slider-container">
                         <input type="range" id="a-mrua" min="0" max="10" value="2" step="0.5">
                         <span class="value-display" id="a-mrua-value">2 m/s²</span>
                     </div>
                 </div>
+                <div class="lock-hint"></div>
                 <div class="buttons">
                     <button class="btn-start" onclick="startSimulation('mrua')">▶ Démarrer</button>
-                    <button class="btn-pause" onclick="pauseSimulation('mrua')">⏸ Pause</button>
+                    <button class="btn-pause" onclick="pauseSimulation('mrua')" disabled>⏸ Pause</button>
                     <button class="btn-reset" onclick="resetSimulation('mrua')">↺ Réinitialiser</button>
                 </div>
             </div>
 
-            <div class="info-panel">
-                <h4 style="margin-bottom: 12px; color: #667eea; font-size: 15px;">📊 Informations en temps réel - Voiture</h4>
-                <div class="info-row">
-                    <span class="info-label">Temps (t):</span>
-                    <span class="info-value" id="time-mrua">0.00 s</span>
+            <div class="bottom-grid">
+                <div class="info-panel">
+                    <h4>📊 Informations en temps réel - Voiture</h4>
+                    <div class="info-row">
+                        <span class="info-label">Temps (t) :</span>
+                        <span class="info-value" id="time-mrua">0,00 s</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Position (x) :</span>
+                        <span class="info-value" id="position-mrua">0,00 m</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Vitesse (v) :</span>
+                        <span class="info-value" id="velocity-mrua">0,00 m/s</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Accélération (a) :</span>
+                        <span class="info-value" id="acceleration-mrua">0,00 m/s²</span>
+                    </div>
                 </div>
-                <div class="info-row">
-                    <span class="info-label">Position (x):</span>
-                    <span class="info-value" id="position-mrua">0.00 m</span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Vitesse (v):</span>
-                    <span class="info-value" id="velocity-mrua">0.00 m/s</span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Accélération (a):</span>
-                    <span class="info-value" id="acceleration-mrua">0.00 m/s²</span>
+                <div class="equation">
+                    <div class="equation-title">📐 Équations du mouvement (x₀ = 0)</div>
+                    <div id="eq-mrua"></div>
                 </div>
             </div>
         </div>
@@ -439,61 +595,87 @@
         <div id="rotation-uniforme" class="simulation">
             <div class="sim-content">
                 <div class="animation-panel">
-                    <h3 style="margin-bottom: 10px; color: #667eea;">Animation - Disque Vinyle</h3>
+                    <h3>Animation - Disque Vinyle (R = 0,15 m)</h3>
                     <canvas id="canvas-rot-uni" width="500" height="300"></canvas>
                 </div>
                 <div class="graphs-panel">
-                    <h3 style="margin-bottom: 10px; color: #667eea;">Graphiques en temps réel</h3>
+                    <h3>Graphiques en temps réel</h3>
                     <div class="graphs-grid">
                         <div class="graph-container">
                             <div class="graph-title">Angle θ(t)</div>
-                            <canvas id="graph-theta-rot-uni" width="180" height="120"></canvas>
+                            <canvas id="graph-theta-rot-uni" width="200" height="140"></canvas>
                         </div>
                         <div class="graph-container">
                             <div class="graph-title">Vitesse ang. ω(t)</div>
-                            <canvas id="graph-omega-rot-uni" width="180" height="120"></canvas>
+                            <canvas id="graph-omega-rot-uni" width="200" height="140"></canvas>
                         </div>
                         <div class="graph-container">
-                            <div class="graph-title">Accel. ang. α(t)</div>
-                            <canvas id="graph-alpha-rot-uni" width="180" height="120"></canvas>
+                            <div class="graph-title">Accél. ang. α(t)</div>
+                            <canvas id="graph-alpha-rot-uni" width="200" height="140"></canvas>
                         </div>
                     </div>
-                    <button onclick="exportData('rotation-uniforme')" style="margin-top: 12px; padding: 8px 16px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; width: 100%;">📥 Exporter les données et graphiques</button>
+                    <div class="export-buttons">
+                        <button class="btn-export" onclick="exportCSV('rotation-uniforme')">📥 Données (CSV)</button>
+                        <button class="btn-export" onclick="exportGraphs('rotation-uniforme')">🖼 Graphiques (PNG)</button>
+                    </div>
                 </div>
             </div>
 
             <div class="controls">
                 <div class="control-group">
-                    <label>Vitesse angulaire ω₀ (rad/s)</label>
+                    <label for="omega0-rot-uni">Vitesse angulaire ω₀ (rad/s) <span class="hint">— un vinyle 33 tours tourne à ω ≈ 3,5 rad/s</span></label>
                     <div class="slider-container">
-                        <input type="range" id="omega0-rot-uni" min="0" max="10" value="3" step="0.5">
-                        <span class="value-display" id="omega0-rot-uni-value">3 rad/s</span>
+                        <input type="range" id="omega0-rot-uni" min="0" max="10" value="3.5" step="0.5">
+                        <span class="value-display" id="omega0-rot-uni-value">3,5 rad/s</span>
                     </div>
                 </div>
+                <div class="lock-hint"></div>
                 <div class="buttons">
                     <button class="btn-start" onclick="startSimulation('rotation-uniforme')">▶ Démarrer</button>
-                    <button class="btn-pause" onclick="pauseSimulation('rotation-uniforme')">⏸ Pause</button>
+                    <button class="btn-pause" onclick="pauseSimulation('rotation-uniforme')" disabled>⏸ Pause</button>
                     <button class="btn-reset" onclick="resetSimulation('rotation-uniforme')">↺ Réinitialiser</button>
                 </div>
             </div>
 
-            <div class="info-panel">
-                <h4 style="margin-bottom: 12px; color: #667eea; font-size: 15px;">📊 Informations en temps réel - Disque Vinyle</h4>
-                <div class="info-row">
-                    <span class="info-label">Temps (t):</span>
-                    <span class="info-value" id="time-rot-uni">0.00 s</span>
+            <div class="bottom-grid">
+                <div class="info-panel">
+                    <h4>📊 Informations en temps réel - Disque Vinyle</h4>
+                    <div class="info-row">
+                        <span class="info-label">Temps (t) :</span>
+                        <span class="info-value" id="time-rot-uni">0,00 s</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Angle (θ) :</span>
+                        <span class="info-value" id="angle-rot-uni">0,00 rad</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Nombre de tours :</span>
+                        <span class="info-value" id="turns-rot-uni">0,00 tr</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Vitesse angulaire (ω) :</span>
+                        <span class="info-value" id="omega-rot-uni">0,00 rad/s</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Fréquence de rotation (N) :</span>
+                        <span class="info-value" id="freq-rot-uni">0,0 tr/min</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Accélération angulaire (α) :</span>
+                        <span class="info-value" id="alpha-rot-uni">0,00 rad/s²</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Vitesse du point M (V = R·ω) :</span>
+                        <span class="info-value" id="vm-rot-uni">0,00 m/s</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Accél. normale de M (aₙ = R·ω²) :</span>
+                        <span class="info-value" id="an-rot-uni">0,00 m/s²</span>
+                    </div>
                 </div>
-                <div class="info-row">
-                    <span class="info-label">Angle (θ):</span>
-                    <span class="info-value" id="angle-rot-uni">0.00 rad</span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Vitesse angulaire (ω):</span>
-                    <span class="info-value" id="omega-rot-uni">0.00 rad/s</span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Accélération angulaire (α):</span>
-                    <span class="info-value" id="alpha-rot-uni">0.00 rad/s²</span>
+                <div class="equation">
+                    <div class="equation-title">📐 Équations du mouvement (θ₀ = 0)</div>
+                    <div id="eq-rot-uni"></div>
                 </div>
             </div>
         </div>
@@ -502,971 +684,1209 @@
         <div id="rotation-acceleree" class="simulation">
             <div class="sim-content">
                 <div class="animation-panel">
-                    <h3 style="margin-bottom: 10px; color: #667eea;">Animation - Roue en Rotation</h3>
+                    <h3>Animation - Roue en Rotation (R = 0,30 m)</h3>
                     <canvas id="canvas-rot-acc" width="500" height="300"></canvas>
                 </div>
                 <div class="graphs-panel">
-                    <h3 style="margin-bottom: 10px; color: #667eea;">Graphiques en temps réel</h3>
+                    <h3>Graphiques en temps réel</h3>
                     <div class="graphs-grid">
                         <div class="graph-container">
                             <div class="graph-title">Angle θ(t)</div>
-                            <canvas id="graph-theta-rot-acc" width="180" height="120"></canvas>
+                            <canvas id="graph-theta-rot-acc" width="200" height="140"></canvas>
                         </div>
                         <div class="graph-container">
                             <div class="graph-title">Vitesse ang. ω(t)</div>
-                            <canvas id="graph-omega-rot-acc" width="180" height="120"></canvas>
+                            <canvas id="graph-omega-rot-acc" width="200" height="140"></canvas>
                         </div>
                         <div class="graph-container">
-                            <div class="graph-title">Accel. ang. α(t)</div>
-                            <canvas id="graph-alpha-rot-acc" width="180" height="120"></canvas>
+                            <div class="graph-title">Accél. ang. α(t)</div>
+                            <canvas id="graph-alpha-rot-acc" width="200" height="140"></canvas>
                         </div>
                     </div>
-                    <button onclick="exportData('rotation-acceleree')" style="margin-top: 12px; padding: 8px 16px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 13px; width: 100%;">📥 Exporter les données et graphiques</button>
+                    <div class="export-buttons">
+                        <button class="btn-export" onclick="exportCSV('rotation-acceleree')">📥 Données (CSV)</button>
+                        <button class="btn-export" onclick="exportGraphs('rotation-acceleree')">🖼 Graphiques (PNG)</button>
+                    </div>
                 </div>
             </div>
 
             <div class="controls">
                 <div class="control-group">
-                    <label>Vitesse angulaire initiale ω₀ (rad/s)</label>
+                    <label for="omega0-rot-acc">Vitesse angulaire initiale ω₀ (rad/s)</label>
                     <div class="slider-container">
                         <input type="range" id="omega0-rot-acc" min="0" max="10" value="1" step="0.5">
                         <span class="value-display" id="omega0-rot-acc-value">1 rad/s</span>
                     </div>
                 </div>
                 <div class="control-group">
-                    <label>Accélération angulaire α (rad/s²)</label>
+                    <label for="alpha-rot-acc">Accélération angulaire α (rad/s²)</label>
                     <div class="slider-container">
                         <input type="range" id="alpha-rot-acc" min="0" max="5" value="1" step="0.25">
                         <span class="value-display" id="alpha-rot-acc-value">1 rad/s²</span>
                     </div>
                 </div>
+                <div class="lock-hint"></div>
                 <div class="buttons">
                     <button class="btn-start" onclick="startSimulation('rotation-acceleree')">▶ Démarrer</button>
-                    <button class="btn-pause" onclick="pauseSimulation('rotation-acceleree')">⏸ Pause</button>
+                    <button class="btn-pause" onclick="pauseSimulation('rotation-acceleree')" disabled>⏸ Pause</button>
                     <button class="btn-reset" onclick="resetSimulation('rotation-acceleree')">↺ Réinitialiser</button>
                 </div>
             </div>
 
-            <div class="info-panel">
-                <h4 style="margin-bottom: 12px; color: #667eea; font-size: 15px;">📊 Informations en temps réel - Roue</h4>
-                <div class="info-row">
-                    <span class="info-label">Temps (t):</span>
-                    <span class="info-value" id="time-rot-acc">0.00 s</span>
+            <div class="bottom-grid">
+                <div class="info-panel">
+                    <h4>📊 Informations en temps réel - Roue</h4>
+                    <div class="info-row">
+                        <span class="info-label">Temps (t) :</span>
+                        <span class="info-value" id="time-rot-acc">0,00 s</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Angle (θ) :</span>
+                        <span class="info-value" id="angle-rot-acc">0,00 rad</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Nombre de tours :</span>
+                        <span class="info-value" id="turns-rot-acc">0,00 tr</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Vitesse angulaire (ω) :</span>
+                        <span class="info-value" id="omega-rot-acc">0,00 rad/s</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Fréquence de rotation (N) :</span>
+                        <span class="info-value" id="freq-rot-acc">0,0 tr/min</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Accélération angulaire (α) :</span>
+                        <span class="info-value" id="alpha-rot-acc">0,00 rad/s²</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Vitesse du point M (V = R·ω) :</span>
+                        <span class="info-value" id="vm-rot-acc">0,00 m/s</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Accél. tangentielle (aₜ = R·α) :</span>
+                        <span class="info-value" id="at-rot-acc">0,00 m/s²</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Accél. normale (aₙ = R·ω²) :</span>
+                        <span class="info-value" id="an-rot-acc">0,00 m/s²</span>
+                    </div>
                 </div>
-                <div class="info-row">
-                    <span class="info-label">Angle (θ):</span>
-                    <span class="info-value" id="angle-rot-acc">0.00 rad</span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Vitesse angulaire (ω):</span>
-                    <span class="info-value" id="omega-rot-acc">0.00 rad/s</span>
-                </div>
-                <div class="info-row">
-                    <span class="info-label">Accélération angulaire (α):</span>
-                    <span class="info-value" id="alpha-rot-acc">0.00 rad/s²</span>
+                <div class="equation">
+                    <div class="equation-title">📐 Équations du mouvement (θ₀ = 0)</div>
+                    <div id="eq-rot-acc"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <footer style="text-align: center; padding: 20px; color: #888; font-size: 14px; background: rgba(255,255,255,0.5); margin-top: 20px;">
+    <footer>
         Développé par <strong>Elie Pacheco</strong>
     </footer>
 
     <script>
+        'use strict';
+
+        // ============================================
+        // OUTILS
+        // ============================================
+        const $ = id => document.getElementById(id);
+        const num = id => parseFloat($(id).value);
+
+        // Format français (virgule décimale), sans afficher « -0,00 »
+        function fmt(v, d = 2) {
+            const eps = 0.5 * Math.pow(10, -d);
+            return (Math.abs(v) < eps ? 0 : v).toFixed(d).replace('.', ',');
+        }
+
+        // Format court pour les graduations (3 chiffres significatifs max)
+        function fmtTick(v) {
+            return String(Number(v.toPrecision(3))).replace('.', ',');
+        }
+
+        // Pas « joli » (1, 2, 2.5, 5 × 10^n) supérieur ou égal à v
+        function niceStep(v) {
+            if (v <= 0) return 1;
+            const exp = Math.pow(10, Math.floor(Math.log10(v)));
+            const f = v / exp;
+            const nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+            return nf * exp;
+        }
+
+        // Axe [0 ; max] avec au plus 5 graduations régulières
+        function niceAxis(max) {
+            if (!(max > 1e-9)) return { max: 1, step: 0.2 };
+            const step = niceStep(max / 5);
+            return { max: step * Math.ceil(max / step - 1e-9), step };
+        }
+
+        function speedFactor() {
+            return parseFloat($('speed').value) || 1;
+        }
+
+        const COLORS = {
+            pos: '#2196F3',
+            v: '#E53935',
+            a: '#FB8C00',
+            an: '#8E24AA'
+        };
+
+        const TRACK_LENGTH = 100;   // longueur de la piste (m)
+        const SAMPLE_DT = 0.02;     // pas d'échantillonnage des données (s)
+        const OMEGA_MAX_ACC = 25;   // ω max affiché pour la roue (évite l'effet stroboscopique)
+
+        // ============================================
+        // DÉFINITION DES SIMULATIONS
+        // ============================================
+        function linearEnd(v0, a) {
+            if (a > 0) return (-v0 + Math.sqrt(v0 * v0 + 2 * a * TRACK_LENGTH)) / a;
+            if (v0 > 0) return TRACK_LENGTH / v0;
+            return 10; // objet immobile : on observe 10 s
+        }
+
+        function rotState(p, t, R) {
+            const omega = p.omega0 + p.alpha * t;
+            return {
+                t,
+                theta: p.omega0 * t + 0.5 * p.alpha * t * t,
+                omega,
+                alpha: p.alpha,
+                vM: R * omega,
+                at: R * p.alpha,
+                an: R * omega * omega
+            };
+        }
+
+        const SIMS = {
+            'mru': {
+                kind: 'lin', suffix: 'mru', canvas: 'canvas-mru',
+                title: 'MRU - Chariot sur Rail', fileName: 'MRU_Chariot',
+                sliders: [['v0-mru', 'm/s']],
+                graphs: [
+                    { id: 'graph-x-mru', prop: 'x', color: COLORS.pos, unit: 'm', label: 'Position x(t)' },
+                    { id: 'graph-v-mru', prop: 'v', color: COLORS.v, unit: 'm/s', label: 'Vitesse v(t)' },
+                    { id: 'graph-a-mru', prop: 'a', color: COLORS.a, unit: 'm/s²', label: 'Accélération a(t)' }
+                ],
+                readParams: () => ({ v0: num('v0-mru'), a: 0 }),
+                tEnd: p => linearEnd(p.v0, 0),
+                state: (p, t) => ({ t, x: p.v0 * t, v: p.v0, a: 0 }),
+                paramText: p => `v₀ = ${fmt(p.v0, 1)} m/s`
+            },
+            'mrua': {
+                kind: 'lin', suffix: 'mrua', canvas: 'canvas-mrua',
+                title: 'MRUA - Voiture', fileName: 'MRUA_Voiture',
+                sliders: [['v0-mrua', 'm/s'], ['a-mrua', 'm/s²']],
+                graphs: [
+                    { id: 'graph-x-mrua', prop: 'x', color: COLORS.pos, unit: 'm', label: 'Position x(t)' },
+                    { id: 'graph-v-mrua', prop: 'v', color: COLORS.v, unit: 'm/s', label: 'Vitesse v(t)' },
+                    { id: 'graph-a-mrua', prop: 'a', color: COLORS.a, unit: 'm/s²', label: 'Accélération a(t)' }
+                ],
+                readParams: () => ({ v0: num('v0-mrua'), a: num('a-mrua') }),
+                tEnd: p => linearEnd(p.v0, p.a),
+                state: (p, t) => ({ t, x: p.v0 * t + 0.5 * p.a * t * t, v: p.v0 + p.a * t, a: p.a }),
+                paramText: p => `v₀ = ${fmt(p.v0, 1)} m/s ; a = ${fmt(p.a, 1)} m/s²`
+            },
+            'rotation-uniforme': {
+                kind: 'rot', suffix: 'rot-uni', canvas: 'canvas-rot-uni', R: 0.15, style: 'vinyl',
+                title: 'Rotation Uniforme - Disque Vinyle', fileName: 'Rotation_Uniforme_Disque',
+                sliders: [['omega0-rot-uni', 'rad/s']],
+                graphs: [
+                    { id: 'graph-theta-rot-uni', prop: 'theta', color: COLORS.pos, unit: 'rad', label: 'Angle θ(t)' },
+                    { id: 'graph-omega-rot-uni', prop: 'omega', color: COLORS.v, unit: 'rad/s', label: 'Vitesse ang. ω(t)' },
+                    { id: 'graph-alpha-rot-uni', prop: 'alpha', color: COLORS.a, unit: 'rad/s²', label: 'Accél. ang. α(t)' }
+                ],
+                readParams: () => ({ omega0: num('omega0-rot-uni'), alpha: 0 }),
+                tEnd: () => 10,
+                state: (p, t) => rotState(p, t, 0.15),
+                paramText: p => `ω₀ = ${fmt(p.omega0, 1)} rad/s ; R = 0,15 m`
+            },
+            'rotation-acceleree': {
+                kind: 'rot', suffix: 'rot-acc', canvas: 'canvas-rot-acc', R: 0.30, style: 'wheel',
+                title: 'Rotation Accélérée - Roue', fileName: 'Rotation_Acceleree_Roue',
+                sliders: [['omega0-rot-acc', 'rad/s'], ['alpha-rot-acc', 'rad/s²']],
+                graphs: [
+                    { id: 'graph-theta-rot-acc', prop: 'theta', color: COLORS.pos, unit: 'rad', label: 'Angle θ(t)' },
+                    { id: 'graph-omega-rot-acc', prop: 'omega', color: COLORS.v, unit: 'rad/s', label: 'Vitesse ang. ω(t)' },
+                    { id: 'graph-alpha-rot-acc', prop: 'alpha', color: COLORS.a, unit: 'rad/s²', label: 'Accél. ang. α(t)' }
+                ],
+                readParams: () => ({ omega0: num('omega0-rot-acc'), alpha: num('alpha-rot-acc') }),
+                tEnd: p => p.alpha > 0 ? Math.max(1, Math.min(15, (OMEGA_MAX_ACC - p.omega0) / p.alpha)) : 10,
+                state: (p, t) => rotState(p, t, 0.30),
+                paramText: p => `ω₀ = ${fmt(p.omega0, 1)} rad/s ; α = ${fmt(p.alpha, 2)} rad/s² ; R = 0,30 m`
+            }
+        };
+
+        const TYPES = Object.keys(SIMS);
+
+        // État d'exécution de chaque simulation
+        const run = {};
+        TYPES.forEach(type => {
+            run[type] = {
+                running: false, finished: false,
+                t: 0, k: 0, data: [],
+                frameId: null, lastTs: null,
+                params: null, tEnd: 1, axes: null, tAxis: null, markDt: 1, maxima: null
+            };
+        });
+
+        // Calcule tout ce qui dépend des paramètres : durée, axes fixes des graphes, échelles
+        function prepare(type) {
+            const sim = SIMS[type];
+            const r = run[type];
+            r.params = sim.readParams();
+            r.tEnd = sim.tEnd(r.params);
+            r.tAxis = niceAxis(r.tEnd);
+            r.markDt = niceStep(r.tEnd / 10);
+
+            const s0 = sim.state(r.params, 0);
+            const s1 = sim.state(r.params, r.tEnd);
+            r.maxima = s1; // grandeurs croissantes : max atteint en fin de simulation
+            r.axes = {};
+            sim.graphs.forEach(g => {
+                const hi = Math.max(s0[g.prop], s1[g.prop], 0);
+                r.axes[g.prop] = niceAxis(hi);
+            });
+        }
+
+        // ============================================
+        // CANVAS NETS (écrans haute résolution) + REDIMENSIONNEMENT
+        // ============================================
+        const LOGICAL = new Map();
+
+        function setupCanvas(canvas) {
+            if (!LOGICAL.has(canvas)) {
+                LOGICAL.set(canvas, { w: canvas.width, h: canvas.height });
+                canvas.style.aspectRatio = canvas.width + ' / ' + canvas.height;
+            }
+            const size = LOGICAL.get(canvas);
+            const dpr = window.devicePixelRatio || 1;
+            const cssW = canvas.clientWidth || size.w;
+            const scale = Math.min(4, (cssW / size.w) * dpr);
+            const bw = Math.max(1, Math.round(size.w * scale));
+            const bh = Math.max(1, Math.round(size.h * scale));
+            if (canvas.width !== bw || canvas.height !== bh) {
+                canvas.width = bw;
+                canvas.height = bh;
+            }
+        }
+
+        // Contexte effacé, en coordonnées « logiques » (celles de l'attribut HTML d'origine)
+        function getCtx(canvas) {
+            if (!LOGICAL.has(canvas)) setupCanvas(canvas);
+            const size = LOGICAL.get(canvas);
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(canvas.width / size.w, 0, 0, canvas.height / size.h, 0, 0);
+            ctx.clearRect(0, 0, size.w, size.h);
+            return { ctx, w: size.w, h: size.h };
+        }
+
+        function setupSimCanvases(type) {
+            const sim = SIMS[type];
+            setupCanvas($(sim.canvas));
+            sim.graphs.forEach(g => setupCanvas($(g.id)));
+        }
+
         // ============================================
         // GESTION DES ONGLETS
         // ============================================
-        function switchTab(tabName) {
-            // Masquer toutes les simulations
-            document.querySelectorAll('.simulation').forEach(sim => {
-                sim.classList.remove('active');
-            });
+        let activeType = 'mru';
 
-            // Retirer la classe active de tous les onglets
+        function switchTab(tabName, btn) {
+            pauseAllSimulations();
+
+            document.querySelectorAll('.simulation').forEach(sim => sim.classList.remove('active'));
             document.querySelectorAll('.tab').forEach(tab => {
                 tab.classList.remove('active');
+                tab.setAttribute('aria-selected', 'false');
             });
 
-            // Activer l'onglet et la simulation sélectionnés
-            document.getElementById(tabName).classList.add('active');
-            event.target.classList.add('active');
+            $(tabName).classList.add('active');
+            if (btn) {
+                btn.classList.add('active');
+                btn.setAttribute('aria-selected', 'true');
+            }
 
-            // Mettre en pause toutes les simulations
-            pauseAllSimulations();
+            activeType = tabName;
+            // Le canvas n'a sa vraie taille qu'une fois visible
+            setupSimCanvases(tabName);
+            render(tabName);
         }
 
         function pauseAllSimulations() {
-            ['mru', 'mrua', 'rotation-uniforme', 'rotation-acceleree'].forEach(type => {
-                pauseSimulation(type);
-            });
+            TYPES.forEach(pauseSimulation);
         }
 
         // ============================================
-        // ÉTAT DES SIMULATIONS
+        // SLIDERS
         // ============================================
-        const simulations = {
-            'mru': { running: false, time: 0, data: [] },
-            'mrua': { running: false, time: 0, data: [] },
-            'rotation-uniforme': { running: false, time: 0, data: [] },
-            'rotation-acceleree': { running: false, time: 0, data: [] }
-        };
-
-        // ============================================
-        // MISE À JOUR DES SLIDERS
-        // ============================================
-        document.getElementById('v0-mru').addEventListener('input', function() {
-            document.getElementById('v0-mru-value').textContent = this.value + ' m/s';
+        TYPES.forEach(type => {
+            SIMS[type].sliders.forEach(([id, unit]) => {
+                const input = $(id);
+                const update = () => {
+                    $(id + '-value').textContent = fmtTick(parseFloat(input.value)) + ' ' + unit;
+                };
+                update();
+                input.addEventListener('input', () => {
+                    update();
+                    // Aperçu immédiat de l'état initial (les sliders sont verrouillés pendant un essai)
+                    if (run[type].t === 0) {
+                        prepare(type);
+                        render(type);
+                    }
+                });
+            });
         });
 
-        document.getElementById('v0-mrua').addEventListener('input', function() {
-            document.getElementById('v0-mrua-value').textContent = this.value + ' m/s';
-        });
+        function setSlidersEnabled(type, enabled) {
+            SIMS[type].sliders.forEach(([id]) => { $(id).disabled = !enabled; });
+            $(type).querySelector('.lock-hint').textContent = enabled
+                ? ''
+                : '🔒 Paramètres verrouillés pendant l\'essai — cliquez sur « Réinitialiser » pour les modifier.';
+        }
 
-        document.getElementById('a-mrua').addEventListener('input', function() {
-            document.getElementById('a-mrua-value').textContent = this.value + ' m/s²';
-        });
-
-        document.getElementById('omega0-rot-uni').addEventListener('input', function() {
-            document.getElementById('omega0-rot-uni-value').textContent = this.value + ' rad/s';
-        });
-
-        document.getElementById('omega0-rot-acc').addEventListener('input', function() {
-            document.getElementById('omega0-rot-acc-value').textContent = this.value + ' rad/s';
-        });
-
-        document.getElementById('alpha-rot-acc').addEventListener('input', function() {
-            document.getElementById('alpha-rot-acc-value').textContent = this.value + ' rad/s²';
-        });
+        function updateButtons(type) {
+            const r = run[type];
+            const root = $(type);
+            const start = root.querySelector('.btn-start');
+            const pause = root.querySelector('.btn-pause');
+            start.disabled = r.running;
+            pause.disabled = !r.running;
+            start.textContent = r.finished ? '↻ Rejouer' : (r.t > 0 ? '▶ Reprendre' : '▶ Démarrer');
+        }
 
         // ============================================
         // CONTRÔLE DES SIMULATIONS
         // ============================================
         function startSimulation(type) {
-            simulations[type].running = true;
-            if (!simulations[type].animationFrame) {
-                animate(type);
+            const r = run[type];
+            if (r.running) return;
+            if (r.finished) resetSimulation(type);
+
+            if (r.t === 0) {
+                prepare(type);
+                r.data = [];
+                r.k = 0;
             }
+
+            r.running = true;
+            r.lastTs = null;
+            setSlidersEnabled(type, false);
+            updateButtons(type);
+            r.frameId = requestAnimationFrame(ts => step(type, ts));
         }
 
         function pauseSimulation(type) {
-            simulations[type].running = false;
+            const r = run[type];
+            if (r.frameId !== null) cancelAnimationFrame(r.frameId);
+            r.frameId = null;
+            r.running = false;
+            updateButtons(type);
         }
 
         function resetSimulation(type) {
-            simulations[type].running = false;
-            simulations[type].time = 0;
-            simulations[type].data = [];
-
-            // Réinitialiser les affichages
-            updateDisplay(type, 0, 0, 0, 0);
-
-            // Effacer les canvas
-            clearCanvas(type);
-        }
-
-        function clearCanvas(type) {
-            const canvasMap = {
-                'mru': ['canvas-mru', 'graph-x-mru', 'graph-v-mru', 'graph-a-mru'],
-                'mrua': ['canvas-mrua', 'graph-x-mrua', 'graph-v-mrua', 'graph-a-mrua'],
-                'rotation-uniforme': ['canvas-rot-uni', 'graph-theta-rot-uni', 'graph-omega-rot-uni', 'graph-alpha-rot-uni'],
-                'rotation-acceleree': ['canvas-rot-acc', 'graph-theta-rot-acc', 'graph-omega-rot-acc', 'graph-alpha-rot-acc']
-            };
-
-            canvasMap[type].forEach(id => {
-                const canvas = document.getElementById(id);
-                const ctx = canvas.getContext('2d');
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-            });
+            pauseSimulation(type);
+            const r = run[type];
+            r.t = 0;
+            r.k = 0;
+            r.data = [];
+            r.finished = false;
+            prepare(type);
+            setSlidersEnabled(type, true);
+            updateButtons(type);
+            render(type);
         }
 
         // ============================================
-        // ANIMATION PRINCIPALE
+        // BOUCLE D'ANIMATION (basée sur le temps réel écoulé)
         // ============================================
-        function animate(type) {
-            if (!simulations[type].running) {
-                simulations[type].animationFrame = null;
+        function step(type, ts) {
+            const r = run[type];
+            const sim = SIMS[type];
+            if (!r.running) return;
+
+            if (r.lastTs !== null) {
+                // Temps réel écoulé (plafonné pour éviter un saut après un onglet en arrière-plan)
+                const dtReal = Math.min((ts - r.lastTs) / 1000, 0.1);
+                r.t = Math.min(r.t + dtReal * speedFactor(), r.tEnd);
+            }
+            r.lastTs = ts;
+
+            // Échantillonnage régulier (Δt = 0,02 s) quelle que soit la fréquence de l'écran
+            while (r.k * SAMPLE_DT <= r.t + 1e-9) {
+                r.data.push(sim.state(r.params, r.k * SAMPLE_DT));
+                r.k++;
+            }
+
+            if (r.t >= r.tEnd) {
+                const last = r.data[r.data.length - 1];
+                if (!last || last.t < r.tEnd - 1e-9) r.data.push(sim.state(r.params, r.tEnd));
+                r.running = false;
+                r.finished = true;
+                r.frameId = null;
+                updateButtons(type);
+                render(type);
                 return;
             }
 
-            const dt = 0.02; // Pas de temps en secondes (ralenti pour meilleure observation)
-            simulations[type].time += dt;
+            render(type);
+            r.frameId = requestAnimationFrame(ts2 => step(type, ts2));
+        }
 
-            // Calcul selon le type de mouvement
-            switch(type) {
-                case 'mru':
-                    animateMRU(dt);
-                    break;
-                case 'mrua':
-                    animateMRUA(dt);
-                    break;
-                case 'rotation-uniforme':
-                    animateRotationUniforme(dt);
-                    break;
-                case 'rotation-acceleree':
-                    animateRotationAcceleree(dt);
-                    break;
+        // Dessine l'état courant complet d'une simulation
+        function render(type) {
+            const sim = SIMS[type];
+            const r = run[type];
+            if (!r.params) prepare(type);
+            const s = sim.state(r.params, r.t);
+
+            if (sim.kind === 'lin') {
+                drawLinearScene(type, s);
+                updateDisplay(type, s);
+            } else {
+                drawRotationScene(type, s);
+                updateDisplayRotation(type, s);
             }
-
-            simulations[type].animationFrame = requestAnimationFrame(() => animate(type));
+            updateEquations(type, s);
+            drawGraphs(type, s);
         }
 
         // ============================================
-        // MRU - MOUVEMENT RECTILIGNE UNIFORME
+        // OUTILS DE DESSIN
         // ============================================
-        function animateMRU(dt) {
-            const t = simulations['mru'].time;
-            const v0 = parseFloat(document.getElementById('v0-mru').value);
-
-            // Équations du MRU
-            const x = v0 * t;
-            const v = v0;
-            const a = 0;
-
-            // Enregistrer les données (garder tout l'historique pour affichage progressif)
-            simulations['mru'].data.push({ t, x, v, a });
-
-            // Mise à jour de l'affichage
-            updateDisplay('mru', t, x, v, a);
-
-            // Animation du chariot
-            drawMRU(x, v0);
-
-            // Tracer les graphiques
-            drawGraphs('mru', simulations['mru'].data);
-
-            // Arrêter si l'objet sort de l'écran (distance augmentée pour plus d'observation)
-            if (x > 100) {
-                pauseSimulation('mru');
-            }
-        }
-
-        function drawMRU(position, v0) {
-            const canvas = document.getElementById('canvas-mru');
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            // Dessiner le rail
-            ctx.strokeStyle = '#333';
-            ctx.lineWidth = 3;
+        function drawArrow(ctx, x0, y0, x1, y1, color, width = 2.5) {
+            const dx = x1 - x0, dy = y1 - y0;
+            const len = Math.hypot(dx, dy);
+            if (len < 1) return;
+            const ux = dx / len, uy = dy / len;
+            const head = Math.min(10, len * 0.6);
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = width;
+            ctx.lineCap = 'round';
             ctx.beginPath();
-            ctx.moveTo(20, 150);
-            ctx.lineTo(480, 150);
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x1 - ux * head * 0.8, y1 - uy * head * 0.8);
             ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            ctx.lineTo(x1 - ux * head - uy * head * 0.45, y1 - uy * head + ux * head * 0.45);
+            ctx.lineTo(x1 - ux * head + uy * head * 0.45, y1 - uy * head - ux * head * 0.45);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
 
-            // Graduations (tous les 10m)
-            ctx.font = '10px Arial';
-            ctx.fillStyle = '#666';
-            for (let i = 0; i <= 100; i += 10) {
-                const x = 20 + (i / 100) * 460;
-                ctx.beginPath();
-                ctx.moveTo(x, 145);
-                ctx.lineTo(x, 155);
-                ctx.stroke();
-                ctx.fillText(i + 'm', x - 10, 170);
+        // Nom de vecteur avec flèche au-dessus (ex : v⃗, a⃗ₙ)
+        function drawVecLabel(ctx, letter, sub, x, y, color, align = 'left') {
+            ctx.save();
+            ctx.fillStyle = color;
+            ctx.strokeStyle = color;
+            ctx.font = 'italic bold 15px Georgia, "Times New Roman", serif';
+            const wL = ctx.measureText(letter).width;
+            ctx.font = 'italic 11px Georgia, "Times New Roman", serif';
+            const wS = sub ? ctx.measureText(sub).width + 1 : 0;
+            const total = wL + wS;
+            let x0 = x;
+            if (align === 'center') x0 = x - total / 2;
+            if (align === 'right') x0 = x - total;
+            ctx.textBaseline = 'alphabetic';
+            ctx.lineJoin = 'round';
+            ctx.font = 'italic bold 15px Georgia, "Times New Roman", serif';
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+            ctx.strokeText(letter, x0, y);
+            ctx.fillText(letter, x0, y);
+            if (sub) {
+                ctx.font = 'italic 11px Georgia, "Times New Roman", serif';
+                ctx.strokeText(sub, x0 + wL + 1, y + 4);
+                ctx.fillText(sub, x0 + wL + 1, y + 4);
             }
+            ctx.strokeStyle = color;
+            const ay = y - 14;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(x0, ay);
+            ctx.lineTo(x0 + wL, ay);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x0 + wL + 1, ay);
+            ctx.lineTo(x0 + wL - 3, ay - 2.5);
+            ctx.lineTo(x0 + wL - 3, ay + 2.5);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
 
-            // Position du chariot (échelle adaptée à 100m)
-            const xPixel = 20 + (position / 100) * 460;
+        function roundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
 
-            // Dessiner le chariot
+        function drawSmallWheel(ctx, x, y, r, angle) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.fillStyle = '#222';
+            ctx.beginPath();
+            ctx.arc(0, 0, r, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.fillStyle = '#bbb';
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.55, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.rotate(angle);
+            ctx.strokeStyle = '#555';
+            ctx.lineWidth = 1.5;
+            for (let i = 0; i < 3; i++) {
+                ctx.beginPath();
+                ctx.moveTo(-r * 0.55, 0);
+                ctx.lineTo(r * 0.55, 0);
+                ctx.stroke();
+                ctx.rotate(Math.PI / 3);
+            }
+            ctx.restore();
+        }
+
+        function drawFinished(ctx, w) {
+            ctx.save();
+            ctx.font = 'bold 13px Segoe UI, Arial';
+            ctx.textAlign = 'right';
             ctx.fillStyle = '#4CAF50';
-            ctx.fillRect(xPixel - 15, 120, 30, 25);
+            ctx.fillText('✔ Fin de l\'essai', w - 10, 18);
+            ctx.restore();
+        }
 
-            // Roues
-            ctx.fillStyle = '#333';
+        // ============================================
+        // SCÈNES RECTILIGNES (MRU / MRUA)
+        // ============================================
+        const trackX = x => 30 + (x / TRACK_LENGTH) * 440;
+
+        function drawLinearScene(type, s) {
+            const sim = SIMS[type];
+            const r = run[type];
+            const { ctx, w } = getCtx($(sim.canvas));
+            const isCar = type === 'mrua';
+            const groundY = isCar ? 132 : 139;
+            const xp = trackX(s.x);
+
+            // --- Chronophotographie : positions à intervalles de temps réguliers ---
+            ctx.font = '11px Segoe UI, Arial';
+            ctx.fillStyle = '#666';
+            ctx.textAlign = 'left';
+            ctx.fillText('Chronophotographie : position toutes les Δt = ' + fmtTick(r.markDt) + ' s', 10, 14);
+            ctx.strokeStyle = '#ddd';
+            ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.arc(xPixel - 8, 145, 6, 0, 2 * Math.PI);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(xPixel + 8, 145, 6, 0, 2 * Math.PI);
-            ctx.fill();
-
-            // Vecteur vitesse
-            if (v0 > 0) {
-                ctx.strokeStyle = '#FF5722';
-                ctx.lineWidth = 2;
+            ctx.moveTo(trackX(0), 30);
+            ctx.lineTo(trackX(TRACK_LENGTH), 30);
+            ctx.stroke();
+            ctx.fillStyle = COLORS.pos;
+            for (let k = 0; k * r.markDt <= r.t + 1e-9; k++) {
+                const xk = trackX(sim.state(r.params, k * r.markDt).x);
+                ctx.globalAlpha = 0.85;
                 ctx.beginPath();
-                ctx.moveTo(xPixel, 110);
-                ctx.lineTo(xPixel + v0 * 5, 110);
-                ctx.stroke();
-
-                // Flèche
-                ctx.beginPath();
-                ctx.moveTo(xPixel + v0 * 5, 110);
-                ctx.lineTo(xPixel + v0 * 5 - 5, 107);
-                ctx.lineTo(xPixel + v0 * 5 - 5, 113);
-                ctx.closePath();
-                ctx.fillStyle = '#FF5722';
+                ctx.arc(xk, 30, 3.5, 0, 2 * Math.PI);
                 ctx.fill();
-
-                ctx.fillStyle = '#FF5722';
-                ctx.font = '12px Arial';
-                ctx.fillText('v', xPixel + v0 * 5 + 5, 114);
             }
-        }
+            ctx.globalAlpha = 1;
 
-        // ============================================
-        // MRUA - MOUVEMENT RECTILIGNE UNIFORMÉMENT ACCÉLÉRÉ
-        // ============================================
-        function animateMRUA(dt) {
-            const t = simulations['mrua'].time;
-            const v0 = parseFloat(document.getElementById('v0-mrua').value);
-            const a = parseFloat(document.getElementById('a-mrua').value);
-
-            // Équations du MRUA
-            const x = v0 * t + 0.5 * a * t * t;
-            const v = v0 + a * t;
-
-            // Enregistrer les données (garder tout l'historique pour affichage progressif)
-            simulations['mrua'].data.push({ t, x, v, a });
-
-            // Mise à jour de l'affichage
-            updateDisplay('mrua', t, x, v, a);
-
-            // Animation de la voiture
-            drawMRUA(x, v, a);
-
-            // Tracer les graphiques
-            drawGraphs('mrua', simulations['mrua'].data);
-
-            // Arrêter si l'objet sort de l'écran (distance augmentée pour plus d'observation)
-            if (x > 100) {
-                pauseSimulation('mrua');
+            // --- Sol / route ---
+            if (isCar) {
+                ctx.fillStyle = '#555';
+                ctx.fillRect(0, groundY, w, 30);
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([10, 10]);
+                ctx.beginPath();
+                ctx.moveTo(0, groundY + 15);
+                ctx.lineTo(w, groundY + 15);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            } else {
+                ctx.strokeStyle = '#333';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(15, groundY);
+                ctx.lineTo(w - 15, groundY);
+                ctx.stroke();
             }
-        }
 
-        function drawMRUA(position, velocity, acceleration) {
-            const canvas = document.getElementById('canvas-mrua');
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            // --- Graduations (tous les 10 m) ---
+            const gradY = isCar ? groundY + 30 : groundY;
+            ctx.strokeStyle = '#666';
+            ctx.fillStyle = '#666';
+            ctx.lineWidth = 1;
+            ctx.font = '10px Segoe UI, Arial';
+            ctx.textAlign = 'center';
+            for (let i = 0; i <= TRACK_LENGTH; i += 10) {
+                const gx = trackX(i);
+                ctx.beginPath();
+                ctx.moveTo(gx, gradY + 2);
+                ctx.lineTo(gx, gradY + 8);
+                ctx.stroke();
+                ctx.fillText(i + ' m', gx, gradY + 20);
+            }
 
-            // Dessiner la route
-            ctx.fillStyle = '#555';
-            ctx.fillRect(0, 140, 500, 40);
+            // --- Mobile ---
+            const wheelR = 7;
+            const wheelAngle = (xp - trackX(0)) / wheelR; // roulement sans glissement
+            if (isCar) {
+                ctx.fillStyle = '#1E88E5';
+                roundedRect(ctx, xp - 28, groundY - 26, 56, 16, 5);
+                ctx.fill();
+                ctx.fillStyle = '#1565C0';
+                ctx.beginPath();
+                ctx.moveTo(xp - 17, groundY - 26);
+                ctx.lineTo(xp - 10, groundY - 38);
+                ctx.lineTo(xp + 9, groundY - 38);
+                ctx.lineTo(xp + 18, groundY - 26);
+                ctx.closePath();
+                ctx.fill();
+                ctx.fillStyle = '#BBDEFB';
+                ctx.fillRect(xp - 9, groundY - 35, 7, 8);
+                ctx.fillRect(xp + 1, groundY - 35, 8, 8);
+                drawSmallWheel(ctx, xp - 17, groundY - wheelR, wheelR, wheelAngle);
+                drawSmallWheel(ctx, xp + 17, groundY - wheelR, wheelR, wheelAngle);
+            } else {
+                ctx.fillStyle = '#4CAF50';
+                roundedRect(ctx, xp - 18, groundY - 36, 36, 24, 3);
+                ctx.fill();
+                drawSmallWheel(ctx, xp - 9, groundY - wheelR, wheelR, wheelAngle);
+                drawSmallWheel(ctx, xp + 9, groundY - wheelR, wheelR, wheelAngle);
+            }
 
-            // Ligne blanche
-            ctx.strokeStyle = 'white';
-            ctx.lineWidth = 2;
-            ctx.setLineDash([10, 10]);
+            // Point de référence G
+            ctx.fillStyle = '#fff';
             ctx.beginPath();
-            ctx.moveTo(0, 160);
-            ctx.lineTo(500, 160);
+            ctx.arc(xp, groundY - 22, 2.5, 0, 2 * Math.PI);
+            ctx.fill();
+
+            // --- Vecteurs (échelle fixe pour pouvoir comparer les essais) ---
+            const vScale = isCar ? 2.5 : 5;   // px par m/s
+            const aScale = 10;                // px par m/s²
+            const vy = isCar ? 78 : 88;
+            if (s.v > 0) {
+                const L = s.v * vScale;
+                drawArrow(ctx, xp, vy, xp + L, vy, COLORS.v);
+                drawVecLabel(ctx, 'v', '', xp + Math.min(L, 60) / 2, vy - 6, COLORS.v, 'center');
+            }
+            if (isCar && s.a > 0) {
+                const ay = 55;
+                const L = s.a * aScale;
+                drawArrow(ctx, xp, ay, xp + L, ay, COLORS.a);
+                drawVecLabel(ctx, 'a', '', xp + Math.min(L, 60) / 2, ay - 6, COLORS.a, 'center');
+            }
+
+            if (r.finished) drawFinished(ctx, w);
+        }
+
+        // ============================================
+        // SCÈNES DE ROTATION
+        // ============================================
+        // Convention : θ positif dans le sens trigonométrique (anti-horaire)
+        function drawRotationScene(type, s) {
+            const sim = SIMS[type];
+            const r = run[type];
+            const { ctx, w, h } = getCtx($(sim.canvas));
+            const cx = w / 2, cy = h / 2 + 5;
+            const RPX = 105;
+            const theta = s.theta;
+
+            // --- Objet en rotation ---
+            if (sim.style === 'vinyl') {
+                ctx.fillStyle = '#222';
+                ctx.beginPath();
+                ctx.arc(cx, cy, RPX, 0, 2 * Math.PI);
+                ctx.fill();
+                ctx.strokeStyle = '#3a3a3a';
+                ctx.lineWidth = 1;
+                for (let rr = 42; rr < RPX - 4; rr += 7) {
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, rr, 0, 2 * Math.PI);
+                    ctx.stroke();
+                }
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(-theta);
+                // Étiquette : deux demi-disques pour bien voir la rotation
+                ctx.fillStyle = '#E53935';
+                ctx.beginPath();
+                ctx.arc(0, 0, 32, 0, Math.PI);
+                ctx.fill();
+                ctx.fillStyle = '#FFD54F';
+                ctx.beginPath();
+                ctx.arc(0, 0, 32, Math.PI, 2 * Math.PI);
+                ctx.fill();
+                // Reflet tournant
+                ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+                ctx.lineWidth = 18;
+                ctx.beginPath();
+                ctx.arc(0, 0, 75, -0.35, 0.35);
+                ctx.stroke();
+                ctx.restore();
+                ctx.fillStyle = '#eee';
+                ctx.beginPath();
+                ctx.arc(cx, cy, 4, 0, 2 * Math.PI);
+                ctx.fill();
+            } else {
+                // Pneu
+                ctx.strokeStyle = '#2b2b2b';
+                ctx.lineWidth = 16;
+                ctx.beginPath();
+                ctx.arc(cx, cy, RPX - 8, 0, 2 * Math.PI);
+                ctx.stroke();
+                // Jante
+                ctx.strokeStyle = '#9e9e9e';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.arc(cx, cy, RPX - 19, 0, 2 * Math.PI);
+                ctx.stroke();
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(-theta);
+                // 5 rayons
+                ctx.strokeStyle = '#757575';
+                ctx.lineWidth = 6;
+                ctx.lineCap = 'round';
+                for (let i = 0; i < 5; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(10, 0);
+                    ctx.lineTo(RPX - 21, 0);
+                    ctx.stroke();
+                    ctx.rotate(2 * Math.PI / 5);
+                }
+                ctx.restore();
+                ctx.fillStyle = '#424242';
+                ctx.beginPath();
+                ctx.arc(cx, cy, 13, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+
+            // --- Axe de référence x et angle θ ---
+            ctx.save();
+            ctx.strokeStyle = '#1565C0';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + RPX + 30, cy);
             ctx.stroke();
             ctx.setLineDash([]);
+            ctx.fillStyle = '#1565C0';
+            ctx.font = 'italic 13px Georgia, serif';
+            ctx.fillText('x', cx + RPX + 34, cy + 4);
 
-            // Graduations
-            ctx.font = '10px Arial';
-            ctx.fillStyle = '#666';
-            for (let i = 0; i <= 100; i += 10) {
-                const x = 20 + (i / 100) * 460;
-                ctx.fillText(i + 'm', x - 10, 195);
-            }
-
-            // Position de la voiture (échelle adaptée à 100m)
-            const xPixel = 20 + (position / 100) * 460;
-
-            // Dessiner la voiture
-            ctx.fillStyle = '#2196F3';
-            ctx.fillRect(xPixel - 20, 115, 40, 20);
-
-            // Toit
-            ctx.fillStyle = '#1976D2';
-            ctx.fillRect(xPixel - 12, 105, 24, 10);
-
-            // Roues
-            ctx.fillStyle = '#333';
-            ctx.beginPath();
-            ctx.arc(xPixel - 10, 135, 7, 0, 2 * Math.PI);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(xPixel + 10, 135, 7, 0, 2 * Math.PI);
-            ctx.fill();
-
-            // Vecteurs
-            if (velocity > 0) {
-                // Vecteur vitesse
-                ctx.strokeStyle = '#FF5722';
+            const thetaMod = ((theta % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+            if (thetaMod > 0.02) {
+                ctx.strokeStyle = '#1565C0';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
-                ctx.moveTo(xPixel, 95);
-                ctx.lineTo(xPixel + velocity * 3, 95);
+                ctx.arc(cx, cy, 24, 0, -thetaMod, true);
                 ctx.stroke();
-
-                ctx.beginPath();
-                ctx.moveTo(xPixel + velocity * 3, 95);
-                ctx.lineTo(xPixel + velocity * 3 - 5, 92);
-                ctx.lineTo(xPixel + velocity * 3 - 5, 98);
-                ctx.closePath();
-                ctx.fillStyle = '#FF5722';
-                ctx.fill();
-
-                ctx.font = '12px Arial';
-                ctx.fillText('v', xPixel + velocity * 3 + 5, 99);
+                const mid = thetaMod / 2;
+                ctx.font = 'italic bold 13px Georgia, serif';
+                ctx.textAlign = 'center';
+                const lx = cx + 36 * Math.cos(mid), ly = cy - 36 * Math.sin(mid) + 4;
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#fff';
+                ctx.strokeText('θ', lx, ly);
+                ctx.fillStyle = '#1565C0';
+                ctx.fillText('θ', lx, ly);
             }
-
-            if (acceleration > 0) {
-                // Vecteur accélération
-                ctx.strokeStyle = '#FF9800';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(xPixel, 80);
-                ctx.lineTo(xPixel + acceleration * 8, 80);
-                ctx.stroke();
-
-                ctx.beginPath();
-                ctx.moveTo(xPixel + acceleration * 8, 80);
-                ctx.lineTo(xPixel + acceleration * 8 - 5, 77);
-                ctx.lineTo(xPixel + acceleration * 8 - 5, 83);
-                ctx.closePath();
-                ctx.fillStyle = '#FF9800';
-                ctx.fill();
-
-                ctx.font = '12px Arial';
-                ctx.fillText('a', xPixel + acceleration * 8 + 5, 84);
-            }
-        }
-
-        // ============================================
-        // ROTATION UNIFORME
-        // ============================================
-        function animateRotationUniforme(dt) {
-            const t = simulations['rotation-uniforme'].time;
-            const omega0 = parseFloat(document.getElementById('omega0-rot-uni').value);
-
-            // Équations de la rotation uniforme
-            const theta = omega0 * t;
-            const omega = omega0;
-            const alpha = 0;
-
-            // Enregistrer les données (garder tout l'historique pour affichage progressif)
-            simulations['rotation-uniforme'].data.push({ t, theta, omega, alpha });
-
-            // Mise à jour de l'affichage
-            updateDisplayRotation('rotation-uniforme', t, theta, omega, alpha);
-
-            // Animation du disque
-            drawRotationUniforme(theta, omega);
-
-            // Tracer les graphiques
-            drawGraphsRotation('rotation-uniforme', simulations['rotation-uniforme'].data);
-        }
-
-        function drawRotationUniforme(angle, omega) {
-            const canvas = document.getElementById('canvas-rot-uni');
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            const centerX = canvas.width / 2;
-            const centerY = canvas.height / 2;
-            const radius = 80;
-
-            // Dessiner le disque
-            ctx.fillStyle = '#333';
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
-            ctx.fill();
-
-            // Motif du vinyle
-            ctx.strokeStyle = '#555';
-            ctx.lineWidth = 1;
-            for (let r = 20; r < radius; r += 10) {
-                ctx.beginPath();
-                ctx.arc(centerX, centerY, r, 0, 2 * Math.PI);
-                ctx.stroke();
-            }
-
-            // Centre
-            ctx.fillStyle = '#FFD700';
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, 15, 0, 2 * Math.PI);
-            ctx.fill();
-
-            // Trait de repère
-            ctx.save();
-            ctx.translate(centerX, centerY);
-            ctx.rotate(angle);
-
-            ctx.strokeStyle = '#FF5722';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.moveTo(0, 0);
-            ctx.lineTo(radius - 10, 0);
-            ctx.stroke();
-
-            // Point sur le bord
-            ctx.fillStyle = '#FF5722';
-            ctx.beginPath();
-            ctx.arc(radius - 10, 0, 5, 0, 2 * Math.PI);
-            ctx.fill();
-
-            // Vecteur vitesse tangentielle (perpendiculaire au rayon, sens de rotation)
-            if (omega > 0) {
-                const vLength = omega * 15; // Longueur proportionnelle à omega
-                const pointX = radius - 10;
-                const pointY = 0;
-
-                // Dessiner le vecteur dans le sens de la rotation (vers le bas pour rotation anti-horaire)
-                ctx.strokeStyle = '#FF5722';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(pointX, pointY);
-                ctx.lineTo(pointX, pointY + vLength);
-                ctx.stroke();
-
-                // Flèche du vecteur
-                ctx.beginPath();
-                ctx.moveTo(pointX, pointY + vLength);
-                ctx.lineTo(pointX - 4, pointY + vLength - 6);
-                ctx.lineTo(pointX + 4, pointY + vLength - 6);
-                ctx.closePath();
-                ctx.fillStyle = '#FF5722';
-                ctx.fill();
-
-                // Label 'v'
-                ctx.fillStyle = '#FF5722';
-                ctx.font = '12px Arial';
-                ctx.fillText('v', pointX + 8, pointY + vLength / 2);
-            }
-
             ctx.restore();
 
-            // Afficher l'angle et la vitesse angulaire
-            ctx.fillStyle = '#333';
-            ctx.font = '14px Arial';
-            ctx.fillText('θ = ' + (angle % (2 * Math.PI)).toFixed(2) + ' rad', 10, 20);
-            ctx.fillText('ω = ' + omega.toFixed(2) + ' rad/s', 10, 40);
+            // --- Point M et rayon ---
+            const rM = sim.style === 'vinyl' ? RPX - 8 : RPX - 8;
+            const ux = Math.cos(theta), uy = -Math.sin(theta);   // direction radiale (écran)
+            const tx = -Math.sin(theta), ty = -Math.cos(theta);  // tangente, sens trigo (écran)
+            const mx = cx + rM * ux, my = cy + rM * uy;
 
-            // Flèche de rotation
-            ctx.strokeStyle = '#4CAF50';
+            ctx.strokeStyle = '#FFEB3B';
             ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.arc(centerX, centerY, radius + 20, -Math.PI / 4, Math.PI / 4);
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(mx, my);
             ctx.stroke();
 
-            // Pointe de flèche
-            const arrowAngle = Math.PI / 4;
-            const arrowX = centerX + (radius + 20) * Math.cos(arrowAngle);
-            const arrowY = centerY + (radius + 20) * Math.sin(arrowAngle);
+            // --- Vecteurs au point M ---
+            const showVec = s.omega > 0;
+            if (showVec) {
+                let Lv, Lan, Lat = 0;
+                if (type === 'rotation-uniforme') {
+                    Lv = s.vM * (80 / (0.15 * 10));     // échelle fixe : V max (1,5 m/s) → 80 px
+                    Lan = 60;                            // aₙ constante pendant l'essai
+                } else {
+                    const m = r.maxima;
+                    Lv = 85 * s.vM / m.vM;
+                    Lan = 85 * s.an / m.an;
+                    Lat = s.at > 0 ? 45 : 0;             // aₜ constante pendant l'essai
+                }
 
+                // aₙ : vers le centre (étiquette décalée du côté « arrière » de la tangente)
+                drawArrow(ctx, mx, my, mx - ux * Lan, my - uy * Lan, COLORS.an);
+                const kn = Math.max(Lan * 0.6, 14);
+                drawVecLabel(ctx, 'a', 'n', mx - ux * kn - tx * 16, my - uy * kn - ty * 16 + 5, COLORS.an, 'center');
+
+                // aₜ : tangente, décalée vers l'extérieur pour ne pas masquer V
+                if (Lat > 0) {
+                    const ox = mx + ux * 9, oy = my + uy * 9;
+                    drawArrow(ctx, ox, oy, ox + tx * Lat, oy + ty * Lat, COLORS.a);
+                    drawVecLabel(ctx, 'a', 't', ox + tx * (Lat + 6) + ux * 16, oy + ty * (Lat + 6) + uy * 16 + 5, COLORS.a, 'center');
+                }
+
+                // V : tangente dans le sens de rotation (étiquette au-delà de la pointe, côté intérieur)
+                drawArrow(ctx, mx, my, mx + tx * Lv, my + ty * Lv, COLORS.v, 3);
+                drawVecLabel(ctx, 'V', '', mx + tx * (Lv + 12) - ux * 10, my + ty * (Lv + 12) - uy * 10 + 5, COLORS.v, 'center');
+            }
+
+            // Point M (dessiné par-dessus)
+            ctx.fillStyle = COLORS.v;
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
             ctx.beginPath();
-            ctx.moveTo(arrowX, arrowY);
-            ctx.lineTo(arrowX - 10, arrowY - 5);
-            ctx.lineTo(arrowX - 10, arrowY + 5);
-            ctx.closePath();
-            ctx.fillStyle = '#4CAF50';
+            ctx.arc(mx, my, 5.5, 0, 2 * Math.PI);
             ctx.fill();
-        }
-
-        // ============================================
-        // ROTATION ACCÉLÉRÉE
-        // ============================================
-        function animateRotationAcceleree(dt) {
-            const t = simulations['rotation-acceleree'].time;
-            const omega0 = parseFloat(document.getElementById('omega0-rot-acc').value);
-            const alpha = parseFloat(document.getElementById('alpha-rot-acc').value);
-
-            // Équations de la rotation uniformément accélérée
-            const theta = omega0 * t + 0.5 * alpha * t * t;
-            const omega = omega0 + alpha * t;
-
-            // Enregistrer les données (garder tout l'historique pour affichage progressif)
-            simulations['rotation-acceleree'].data.push({ t, theta, omega, alpha });
-
-            // Mise à jour de l'affichage
-            updateDisplayRotation('rotation-acceleree', t, theta, omega, alpha);
-
-            // Animation de la roue
-            drawRotationAcceleree(theta, omega, alpha);
-
-            // Tracer les graphiques
-            drawGraphsRotation('rotation-acceleree', simulations['rotation-acceleree'].data);
-        }
-
-        function drawRotationAcceleree(angle, omega, alpha) {
-            const canvas = document.getElementById('canvas-rot-acc');
-            const ctx = canvas.getContext('2d');
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            const centerX = canvas.width / 2;
-            const centerY = canvas.height / 2;
-            const radius = 80;
-
-            // Dessiner la roue
-            ctx.fillStyle = '#666';
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, radius, 0, 2 * Math.PI);
-            ctx.fill();
-
-            // Jante
-            ctx.strokeStyle = '#888';
-            ctx.lineWidth = 8;
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, radius - 10, 0, 2 * Math.PI);
             ctx.stroke();
-
-            ctx.save();
-            ctx.translate(centerX, centerY);
-            ctx.rotate(angle);
-
-            // Rayons
-            ctx.strokeStyle = '#444';
-            ctx.lineWidth = 3;
-            for (let i = 0; i < 8; i++) {
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.lineTo(radius - 15, 0);
-                ctx.stroke();
-                ctx.rotate(Math.PI / 4);
-            }
-
-            // Revenir à l'angle initial pour dessiner le point de repère
-            ctx.rotate(-2 * Math.PI);
-
-            // Point de repère sur le bord
-            const pointX = radius - 15;
-            const pointY = 0;
-            ctx.fillStyle = '#FF5722';
-            ctx.beginPath();
-            ctx.arc(pointX, pointY, 5, 0, 2 * Math.PI);
-            ctx.fill();
-
-            // Vecteur vitesse tangentielle (perpendiculaire au rayon, sens de rotation)
-            if (omega > 0) {
-                const vLength = omega * 12; // Longueur proportionnelle à omega
-
-                // Dessiner le vecteur vitesse dans le sens de rotation
-                ctx.strokeStyle = '#FF5722';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(pointX, pointY);
-                ctx.lineTo(pointX, pointY + vLength);
-                ctx.stroke();
-
-                // Flèche du vecteur vitesse
-                ctx.beginPath();
-                ctx.moveTo(pointX, pointY + vLength);
-                ctx.lineTo(pointX - 4, pointY + vLength - 6);
-                ctx.lineTo(pointX + 4, pointY + vLength - 6);
-                ctx.closePath();
-                ctx.fillStyle = '#FF5722';
-                ctx.fill();
-
-                // Label 'v'
-                ctx.fillStyle = '#FF5722';
-                ctx.font = '12px Arial';
-                ctx.fillText('v', pointX + 8, pointY + vLength / 2);
-            }
-
-            // Vecteur accélération tangentielle (même direction que vitesse, même point de départ)
-            if (alpha > 0) {
-                const aLength = alpha * 20; // Longueur proportionnelle à alpha
-
-                // Dessiner le vecteur accélération depuis le même point, dans le sens de rotation
-                ctx.strokeStyle = '#FF9800';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                ctx.moveTo(pointX, pointY);
-                ctx.lineTo(pointX, pointY + aLength);
-                ctx.stroke();
-
-                // Flèche du vecteur accélération
-                ctx.beginPath();
-                ctx.moveTo(pointX, pointY + aLength);
-                ctx.lineTo(pointX - 4, pointY + aLength - 6);
-                ctx.lineTo(pointX + 4, pointY + aLength - 6);
-                ctx.closePath();
-                ctx.fillStyle = '#FF9800';
-                ctx.fill();
-
-                // Label 'a'
-                ctx.fillStyle = '#FF9800';
-                ctx.font = '12px Arial';
-                ctx.fillText('a', pointX - 12, pointY + aLength / 2);
-            }
-
-            ctx.restore();
-
-            // Centre
             ctx.fillStyle = '#333';
-            ctx.beginPath();
-            ctx.arc(centerX, centerY, 12, 0, 2 * Math.PI);
-            ctx.fill();
+            ctx.font = 'bold 13px Segoe UI, Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('M', mx + ux * 20 - tx * 14, my + uy * 20 - ty * 14 + 5);
 
-            // Afficher les valeurs
-            ctx.fillStyle = '#333';
-            ctx.font = '14px Arial';
-            ctx.fillText('θ = ' + (angle % (2 * Math.PI)).toFixed(2) + ' rad', 10, 20);
-            ctx.fillText('ω = ' + omega.toFixed(2) + ' rad/s', 10, 40);
-            ctx.fillText('α = ' + alpha.toFixed(2) + ' rad/s²', 10, 60);
-
-            // Flèche de rotation avec intensité proportionnelle à omega
-            if (omega > 0) {
+            // --- Flèche du sens de rotation (sens trigonométrique) ---
+            if (showVec) {
+                const ra = RPX + 22;
+                const a0 = 2.2, a1 = 2.9;
                 ctx.strokeStyle = '#4CAF50';
-                ctx.lineWidth = 2;
+                ctx.lineWidth = 2.5;
                 ctx.beginPath();
-                ctx.arc(centerX, centerY, radius + 20, -Math.PI / 4, Math.PI / 4);
+                ctx.arc(cx, cy, ra, -a0, -a1, true);
                 ctx.stroke();
-
-                const arrowAngle = Math.PI / 4;
-                const arrowX = centerX + (radius + 20) * Math.cos(arrowAngle);
-                const arrowY = centerY + (radius + 20) * Math.sin(arrowAngle);
-
-                ctx.beginPath();
-                ctx.moveTo(arrowX, arrowY);
-                ctx.lineTo(arrowX - 10, arrowY - 5);
-                ctx.lineTo(arrowX - 10, arrowY + 5);
-                ctx.closePath();
+                const ex = cx + ra * Math.cos(a1), ey = cy - ra * Math.sin(a1);
+                drawArrow(ctx, ex + Math.sin(a1) * 8, ey + Math.cos(a1) * 8, ex - Math.sin(a1) * 2, ey - Math.cos(a1) * 2, '#4CAF50', 2.5);
                 ctx.fillStyle = '#4CAF50';
-                ctx.fill();
+                ctx.font = 'italic bold 14px Georgia, serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('ω', cx + (ra + 14) * Math.cos(2.55), cy - (ra + 14) * Math.sin(2.55) + 4);
             }
+
+            // --- Valeurs ---
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#333';
+            ctx.font = '13px Segoe UI, Arial';
+            ctx.fillText('θ = ' + fmt(s.theta) + ' rad (' + fmt(s.theta / (2 * Math.PI)) + ' tr)', 10, 20);
+            ctx.fillText('ω = ' + fmt(s.omega) + ' rad/s', 10, 38);
+            if (type === 'rotation-acceleree') ctx.fillText('α = ' + fmt(s.alpha) + ' rad/s²', 10, 56);
+
+            // --- Légende ---
+            const legend = [[COLORS.v, 'V : vitesse de M (tangente)']];
+            if (type === 'rotation-acceleree') legend.push([COLORS.a, 'aₜ : accél. tangentielle']);
+            legend.push([COLORS.an, 'aₙ : accél. normale (vers le centre)']);
+            ctx.font = '11px Segoe UI, Arial';
+            legend.forEach(([color, text], i) => {
+                const ly = h - 12 - (legend.length - 1 - i) * 15;
+                ctx.fillStyle = color;
+                ctx.fillRect(10, ly - 7, 14, 4);
+                ctx.fillStyle = '#555';
+                ctx.fillText(text, 30, ly - 2);
+            });
+            ctx.fillStyle = '#999';
+            ctx.textAlign = 'right';
+            ctx.fillText('Longueurs des vecteurs indicatives', w - 10, h - 9);
+
+            if (r.finished) drawFinished(ctx, w);
         }
 
         // ============================================
-        // GRAPHIQUES
+        // GRAPHIQUES (axes fixés dès le départ → tracé progressif sans « sauts »)
         // ============================================
-        function drawGraphs(type, data) {
-            if (data.length < 2) return;
-
-            const graphIds = {
-                'mru': ['graph-x-mru', 'graph-v-mru', 'graph-a-mru'],
-                'mrua': ['graph-x-mrua', 'graph-v-mrua', 'graph-a-mrua']
-            };
-
-            const properties = ['x', 'v', 'a'];
-            const colors = ['#2196F3', '#FF5722', '#FF9800'];
-
-            graphIds[type].forEach((id, index) => {
-                const canvas = document.getElementById(id);
-                const ctx = canvas.getContext('2d');
-                const prop = properties[index];
-
-                drawGraph(ctx, canvas, data, prop, colors[index]);
+        function drawGraphs(type, current) {
+            const sim = SIMS[type];
+            const r = run[type];
+            sim.graphs.forEach(g => {
+                drawGraph($(g.id), r.data, current, g, r.axes[g.prop], r.tAxis);
             });
         }
 
-        function drawGraphsRotation(type, data) {
-            if (data.length < 2) return;
+        function drawGraph(canvas, data, current, g, yAxis, tAxis) {
+            const { ctx, w, h } = getCtx(canvas);
+            const L = 36, R = 10, T = 14, B = 22;
+            const pw = w - L - R, ph = h - T - B;
+            const X = t => L + (t / tAxis.max) * pw;
+            const Y = v => T + ph - (v / yAxis.max) * ph;
 
-            const graphIds = {
-                'rotation-uniforme': ['graph-theta-rot-uni', 'graph-omega-rot-uni', 'graph-alpha-rot-uni'],
-                'rotation-acceleree': ['graph-theta-rot-acc', 'graph-omega-rot-acc', 'graph-alpha-rot-acc']
-            };
+            ctx.font = '9px Segoe UI, Arial';
+            ctx.lineWidth = 1;
 
-            const properties = ['theta', 'omega', 'alpha'];
-            const colors = ['#2196F3', '#FF5722', '#FF9800'];
-
-            graphIds[type].forEach((id, index) => {
-                const canvas = document.getElementById(id);
-                const ctx = canvas.getContext('2d');
-                const prop = properties[index];
-
-                drawGraph(ctx, canvas, data, prop, colors[index]);
-            });
-        }
-
-        function drawGraph(ctx, canvas, data, property, color) {
-            const width = canvas.width;
-            const height = canvas.height;
-            const padding = 25;
-
-            ctx.clearRect(0, 0, width, height);
+            // Grille + graduations
+            ctx.strokeStyle = '#eee';
+            ctx.fillStyle = '#777';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            const ny = Math.round(yAxis.max / yAxis.step);
+            for (let i = 0; i <= ny; i++) {
+                const v = i * yAxis.step;
+                const y = Y(v);
+                ctx.beginPath();
+                ctx.moveTo(L, y);
+                ctx.lineTo(L + pw, y);
+                ctx.stroke();
+                ctx.fillText(fmtTick(v), L - 4, y);
+            }
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            const nt = Math.round(tAxis.max / tAxis.step);
+            for (let i = 0; i <= nt; i++) {
+                const t = i * tAxis.step;
+                const x = X(t);
+                ctx.beginPath();
+                ctx.moveTo(x, T);
+                ctx.lineTo(x, T + ph);
+                ctx.stroke();
+                ctx.fillText(fmtTick(t), x, T + ph + 4);
+            }
 
             // Axes
-            ctx.strokeStyle = '#ccc';
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = '#888';
             ctx.beginPath();
-            ctx.moveTo(padding, padding);
-            ctx.lineTo(padding, height - padding);
-            ctx.lineTo(width - padding, height - padding);
+            ctx.moveTo(L, T - 4);
+            ctx.lineTo(L, T + ph);
+            ctx.lineTo(L + pw + 4, T + ph);
             ctx.stroke();
 
-            // Trouver min/max
-            const values = data.map(d => d[property]);
-            const times = data.map(d => d.t);
-            const minVal = Math.min(...values, 0);
-            const maxVal = Math.max(...values, 1);
-            const maxTime = Math.max(...times, 1);
+            // Unités
+            ctx.fillStyle = '#555';
+            ctx.textBaseline = 'alphabetic';
+            ctx.textAlign = 'left';
+            ctx.fillText(g.unit, 4, 9);
+            ctx.textAlign = 'right';
+            ctx.fillText('t (s)', w - 2, T + ph - 4);
 
-            // Tracer la courbe
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-
-            data.forEach((point, i) => {
-                const x = padding + ((point.t / maxTime) * (width - 2 * padding));
-                const y = height - padding - ((point[property] - minVal) / (maxVal - minVal) * (height - 2 * padding));
-
-                if (i === 0) {
-                    ctx.moveTo(x, y);
-                } else {
-                    ctx.lineTo(x, y);
+            // Courbe (sous-échantillonnée si beaucoup de points)
+            if (data.length > 0) {
+                const stride = Math.max(1, Math.floor(data.length / 600));
+                ctx.strokeStyle = g.color;
+                ctx.lineWidth = 2;
+                ctx.lineJoin = 'round';
+                ctx.beginPath();
+                ctx.moveTo(X(data[0].t), Y(data[0][g.prop]));
+                for (let i = stride; i < data.length; i += stride) {
+                    ctx.lineTo(X(data[i].t), Y(data[i][g.prop]));
                 }
-            });
+                ctx.lineTo(X(current.t), Y(current[g.prop]));
+                ctx.stroke();
+            }
 
-            ctx.stroke();
-
-            // Labels
-            ctx.fillStyle = '#666';
-            ctx.font = '9px Arial';
-            ctx.fillText(maxVal.toFixed(1), 2, padding);
-            ctx.fillText(minVal.toFixed(1), 2, height - padding);
-            ctx.fillText('0', padding - 5, height - padding + 12);
-            ctx.fillText(maxTime.toFixed(1) + 's', width - padding - 10, height - padding + 12);
+            // Point courant
+            ctx.fillStyle = g.color;
+            ctx.beginPath();
+            ctx.arc(X(current.t), Y(current[g.prop]), 3.5, 0, 2 * Math.PI);
+            ctx.fill();
         }
 
         // ============================================
         // MISE À JOUR DES AFFICHAGES
         // ============================================
-        function updateDisplay(type, time, position, velocity, acceleration) {
-            document.getElementById(`time-${type}`).textContent = time.toFixed(2) + ' s';
-            document.getElementById(`position-${type}`).textContent = position.toFixed(2) + ' m';
-            document.getElementById(`velocity-${type}`).textContent = velocity.toFixed(2) + ' m/s';
-            document.getElementById(`acceleration-${type}`).textContent = acceleration.toFixed(2) + ' m/s²';
+        function setText(id, text) {
+            const el = $(id);
+            if (el.textContent !== text) el.textContent = text;
         }
 
-        function updateDisplayRotation(type, time, angle, omega, alpha) {
-            const suffix = type === 'rotation-uniforme' ? 'rot-uni' : 'rot-acc';
+        function updateDisplay(type, s) {
+            setText(`time-${type}`, fmt(s.t) + ' s');
+            setText(`position-${type}`, fmt(s.x) + ' m');
+            setText(`velocity-${type}`, fmt(s.v) + ' m/s');
+            setText(`acceleration-${type}`, fmt(s.a) + ' m/s²');
+        }
 
-            document.getElementById(`time-${suffix}`).textContent = time.toFixed(2) + ' s';
-            document.getElementById(`angle-${suffix}`).textContent = angle.toFixed(2) + ' rad';
-            document.getElementById(`omega-${suffix}`).textContent = omega.toFixed(2) + ' rad/s';
-            document.getElementById(`alpha-${suffix}`).textContent = alpha.toFixed(2) + ' rad/s²';
+        function updateDisplayRotation(type, s) {
+            const suf = SIMS[type].suffix;
+            setText(`time-${suf}`, fmt(s.t) + ' s');
+            setText(`angle-${suf}`, fmt(s.theta) + ' rad');
+            setText(`turns-${suf}`, fmt(s.theta / (2 * Math.PI)) + ' tr');
+            setText(`omega-${suf}`, fmt(s.omega) + ' rad/s');
+            setText(`freq-${suf}`, fmt(s.omega * 60 / (2 * Math.PI), 1) + ' tr/min');
+            setText(`alpha-${suf}`, fmt(s.alpha) + ' rad/s²');
+            setText(`vm-${suf}`, fmt(s.vM) + ' m/s');
+            setText(`an-${suf}`, fmt(s.an) + ' m/s²');
+            if ($(`at-${suf}`)) setText(`at-${suf}`, fmt(s.at) + ' m/s²');
+        }
+
+        // Équations avec les valeurs numériques substituées
+        function updateEquations(type, s) {
+            const p = run[type].params;
+            const t = fmt(s.t);
+            let lines;
+            switch (type) {
+                case 'mru':
+                    lines = [
+                        ['x(t) = v₀·t + x₀', `x = ${fmt(p.v0, 1)} × ${t} = ${fmt(s.x)} m`],
+                        ['v(t) = v₀', `v = ${fmt(s.v)} m/s (constante)`],
+                        ['a(t) = 0', `a = 0 m/s²`]
+                    ];
+                    break;
+                case 'mrua':
+                    lines = [
+                        ['x(t) = ½·a·t² + v₀·t + x₀', `x = ½ × ${fmt(p.a, 1)} × ${t}² + ${fmt(p.v0, 1)} × ${t} = ${fmt(s.x)} m`],
+                        ['v(t) = a·t + v₀', `v = ${fmt(p.a, 1)} × ${t} + ${fmt(p.v0, 1)} = ${fmt(s.v)} m/s`],
+                        ['a(t) = a', `a = ${fmt(s.a)} m/s² (constante)`]
+                    ];
+                    break;
+                case 'rotation-uniforme':
+                    lines = [
+                        ['θ(t) = ω₀·t + θ₀', `θ = ${fmt(p.omega0, 1)} × ${t} = ${fmt(s.theta)} rad`],
+                        ['ω(t) = ω₀', `ω = ${fmt(s.omega)} rad/s (constante)`],
+                        ['N = 60·ω / (2π)', `N = ${fmt(s.omega * 60 / (2 * Math.PI), 1)} tr/min`],
+                        ['V(M) = R·ω', `V = 0,15 × ${fmt(s.omega)} = ${fmt(s.vM)} m/s`],
+                        ['aₙ = R·ω² = V²/R', `aₙ = 0,15 × ${fmt(s.omega)}² = ${fmt(s.an)} m/s²`]
+                    ];
+                    break;
+                case 'rotation-acceleree':
+                    lines = [
+                        ['θ(t) = ½·α·t² + ω₀·t + θ₀', `θ = ½ × ${fmt(p.alpha)} × ${t}² + ${fmt(p.omega0, 1)} × ${t} = ${fmt(s.theta)} rad`],
+                        ['ω(t) = α·t + ω₀', `ω = ${fmt(p.alpha)} × ${t} + ${fmt(p.omega0, 1)} = ${fmt(s.omega)} rad/s`],
+                        ['V(M) = R·ω', `V = 0,30 × ${fmt(s.omega)} = ${fmt(s.vM)} m/s`],
+                        ['aₜ = R·α', `aₜ = 0,30 × ${fmt(p.alpha)} = ${fmt(s.at)} m/s² (constante)`],
+                        ['aₙ = R·ω²', `aₙ = 0,30 × ${fmt(s.omega)}² = ${fmt(s.an)} m/s²`]
+                    ];
+                    break;
+            }
+            let html = lines.map(([gen, val]) =>
+                `<div class="eq-line"><span class="eq-general">${gen}</span><span class="eq-num">→ ${val}</span></div>`
+            ).join('');
+            if (type === 'rotation-uniforme') {
+                html += '<div class="eq-note">Même si ω est constante, le point M a une accélération : '
+                      + 'la direction de son vecteur vitesse change en permanence (accélération normale, dirigée vers le centre).</div>';
+            }
+            const box = $('eq-' + SIMS[type].suffix);
+            if (box.innerHTML !== html) box.innerHTML = html;
         }
 
         // ============================================
         // EXPORT DES DONNÉES
         // ============================================
-        function exportData(type) {
-            const data = simulations[type].data;
-
-            if (data.length === 0) {
-                alert('⚠️ Aucune donnée à exporter. Lancez d\'abord la simulation !');
-                return;
-            }
-
-            // Noms des simulations
-            const simNames = {
-                'mru': 'MRU_Chariot',
-                'mrua': 'MRUA_Voiture',
-                'rotation-uniforme': 'Rotation_Uniforme_Disque',
-                'rotation-acceleree': 'Rotation_Acceleree_Roue'
-            };
-
-            const simName = simNames[type];
-
-            // 1. EXPORT CSV
-            exportCSV(type, data, simName);
-
-            // 2. EXPORT GRAPHIQUES (PNG)
-            setTimeout(() => {
-                exportGraphs(type, simName);
-            }, 100);
-        }
-
-        function exportCSV(type, data, simName) {
-            let csvContent = '';
-
-            // En-tête selon le type
-            if (type === 'mru' || type === 'mrua') {
-                csvContent = 'Temps (s),Position (m),Vitesse (m/s),Accélération (m/s²)\n';
-                data.forEach(point => {
-                    csvContent += `${point.t.toFixed(3)},${point.x.toFixed(3)},${point.v.toFixed(3)},${point.a.toFixed(3)}\n`;
-                });
-            } else {
-                csvContent = 'Temps (s),Angle (rad),Vitesse angulaire (rad/s),Accélération angulaire (rad/s²)\n';
-                data.forEach(point => {
-                    csvContent += `${point.t.toFixed(3)},${point.theta.toFixed(3)},${point.omega.toFixed(3)},${point.alpha.toFixed(3)}\n`;
-                });
-            }
-
-            // Télécharger le CSV
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        function downloadBlob(blob, fileName) {
+            const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `${simName}_donnees.csv`;
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
             link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
 
-        function exportGraphs(type, simName) {
-            // Créer un canvas temporaire pour combiner les 3 graphiques
+        function checkData(type) {
+            if (run[type].data.length === 0) {
+                alert('⚠️ Aucune donnée à exporter. Lancez d\'abord la simulation !');
+                return false;
+            }
+            return true;
+        }
+
+        // CSV au format français : séparateur « ; » et virgule décimale (ouverture directe dans Excel / LibreOffice)
+        function exportCSV(type) {
+            if (!checkData(type)) return;
+            const sim = SIMS[type];
+            const data = run[type].data;
+            const n = v => v.toFixed(4).replace('.', ',');
+            const rows = [];
+
+            if (sim.kind === 'lin') {
+                rows.push('Temps (s);Position (m);Vitesse (m/s);Accélération (m/s²)');
+                data.forEach(p => rows.push([p.t, p.x, p.v, p.a].map(n).join(';')));
+            } else {
+                rows.push('Temps (s);Angle (rad);Vitesse angulaire (rad/s);Accélération angulaire (rad/s²);'
+                        + 'Vitesse de M (m/s);Accél. tangentielle (m/s²);Accél. normale (m/s²)');
+                data.forEach(p => rows.push([p.t, p.theta, p.omega, p.alpha, p.vM, p.at, p.an].map(n).join(';')));
+            }
+
+            // BOM UTF-8 : indispensable pour qu'Excel affiche correctement « é », « ² », « θ »…
+            const blob = new Blob(['﻿' + rows.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8;' });
+            downloadBlob(blob, `${sim.fileName}_donnees.csv`);
+        }
+
+        function exportGraphs(type) {
+            if (!checkData(type)) return;
+            const sim = SIMS[type];
+            const r = run[type];
+
+            // Rendu à 2× pour une image nette
+            const SCALE = 2;
+            const gw = 200, gh = 140, gap = 12, top = 52;
+            const W = 3 * gw + 4 * gap, H = top + gh + 34;
             const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = W * SCALE;
+            tempCanvas.height = H * SCALE;
             const ctx = tempCanvas.getContext('2d');
+            ctx.scale(SCALE, SCALE);
 
-            // Dimensions du canvas combiné
-            tempCanvas.width = 600;
-            tempCanvas.height = 250;
-
-            // Fond blanc
             ctx.fillStyle = 'white';
-            ctx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+            ctx.fillRect(0, 0, W, H);
 
-            // Titre
+            ctx.textAlign = 'center';
             ctx.fillStyle = '#667eea';
             ctx.font = 'bold 18px Arial';
-            ctx.textAlign = 'center';
-            const titles = {
-                'mru': 'MRU - Chariot sur Rail',
-                'mrua': 'MRUA - Voiture',
-                'rotation-uniforme': 'Rotation Uniforme - Disque Vinyle',
-                'rotation-acceleree': 'Rotation Accélérée - Roue'
-            };
-            ctx.fillText(titles[type], tempCanvas.width / 2, 25);
-
-            // Récupérer les 3 graphiques
-            const graphIds = {
-                'mru': ['graph-x-mru', 'graph-v-mru', 'graph-a-mru'],
-                'mrua': ['graph-x-mrua', 'graph-v-mrua', 'graph-a-mrua'],
-                'rotation-uniforme': ['graph-theta-rot-uni', 'graph-omega-rot-uni', 'graph-alpha-rot-uni'],
-                'rotation-acceleree': ['graph-theta-rot-acc', 'graph-omega-rot-acc', 'graph-alpha-rot-acc']
-            };
-
-            const graphs = graphIds[type];
-            const graphWidth = 180;
-            const graphHeight = 120;
-            const startY = 50;
-            const spacing = 10;
-
-            // Copier chaque graphique
-            graphs.forEach((id, index) => {
-                const sourceCanvas = document.getElementById(id);
-                const xPos = spacing + index * (graphWidth + spacing);
-                ctx.drawImage(sourceCanvas, xPos, startY, graphWidth, graphHeight);
-            });
-
-            // Labels des graphiques
-            ctx.fillStyle = '#333';
+            ctx.fillText(sim.title, W / 2, 24);
+            ctx.fillStyle = '#555';
             ctx.font = '12px Arial';
-            const labels = {
-                'mru': ['Position x(t)', 'Vitesse v(t)', 'Accélération a(t)'],
-                'mrua': ['Position x(t)', 'Vitesse v(t)', 'Accélération a(t)'],
-                'rotation-uniforme': ['Angle θ(t)', 'Vitesse ang. ω(t)', 'Accel. ang. α(t)'],
-                'rotation-acceleree': ['Angle θ(t)', 'Vitesse ang. ω(t)', 'Accel. ang. α(t)']
-            };
+            ctx.fillText(sim.paramText(r.params), W / 2, 42);
 
-            labels[type].forEach((label, index) => {
-                const xPos = spacing + index * (graphWidth + spacing) + graphWidth / 2;
-                ctx.fillText(label, xPos, startY + graphHeight + 20);
+            sim.graphs.forEach((g, i) => {
+                const x = gap + i * (gw + gap);
+                ctx.drawImage($(g.id), x, top, gw, gh);
+                ctx.strokeStyle = '#ddd';
+                ctx.strokeRect(x + 0.5, top + 0.5, gw - 1, gh - 1);
+                ctx.fillStyle = '#333';
+                ctx.font = '12px Arial';
+                ctx.fillText(g.label, x + gw / 2, top + gh + 20);
             });
 
-            // Télécharger l'image
-            tempCanvas.toBlob(blob => {
-                const link = document.createElement('a');
-                link.href = URL.createObjectURL(blob);
-                link.download = `${simName}_graphiques.png`;
-                link.click();
-            });
+            tempCanvas.toBlob(blob => downloadBlob(blob, `${sim.fileName}_graphiques.png`));
         }
 
         // ============================================
-        // INITIALISATION
+        // CLAVIER
         // ============================================
-        window.addEventListener('load', function() {
-            // Dessiner les états initiaux
-            drawMRU(0, 5);
-            drawMRUA(0, 2, 2);
-            drawRotationUniforme(0, 3);
-            drawRotationAcceleree(0, 1, 1);
+        document.addEventListener('keydown', e => {
+            const tag = (e.target.tagName || '').toLowerCase();
+            if (['input', 'select', 'textarea', 'button'].includes(tag)) return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                run[activeType].running ? pauseSimulation(activeType) : startSimulation(activeType);
+            } else if (e.key === 'r' || e.key === 'R') {
+                resetSimulation(activeType);
+            }
+        });
+
+        // ============================================
+        // INITIALISATION + REDIMENSIONNEMENT
+        // ============================================
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                setupSimCanvases(activeType);
+                render(activeType);
+            }, 100);
+        });
+
+        window.addEventListener('load', () => {
+            TYPES.forEach(type => {
+                prepare(type);
+                setupSimCanvases(type);
+                updateButtons(type);
+                render(type);
+            });
         });
     </script>
 </body>
